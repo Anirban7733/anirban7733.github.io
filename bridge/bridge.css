@@ -495,3 +495,13 @@ button.bt-card.bt-legal:focus-visible { outline: 2px solid var(--accent); outlin
 .lesson-title { font-size: 1.15rem; font-weight: 600; }
 .lesson-list p { margin: .25rem 0 0; }
 .lesson-list .lesson-meta { font-family: var(--sans); font-size: .8rem; color: var(--muted); }
+
+/* "I am an intermediate player…" note under the introduction */
+.lesson .disclaimer {
+  max-width: 44rem; margin: .4rem 0 1rem; padding: .1rem 0 .1rem .8rem;
+  border-left: 3px solid var(--rule);
+  font-size: .92rem; color: var(--muted);
+}
+
+/* credit line at the end of each bridge page */
+.lesson .credit { max-width: 44rem; margin: 2.5rem 0 0; font-size: .88rem; color: var(--muted); }
