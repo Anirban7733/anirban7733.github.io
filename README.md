@@ -8,6 +8,7 @@ Plain HTML/CSS site served by GitHub Pages. No build step.
 - `images/profile.jpg` — your photo (add it, then swap the placeholder div in `index.html`).
 - `files/cv.pdf` — your CV.
 - `.nojekyll` — tells GitHub Pages to serve files as-is.
+- The bridge practice pages (`/bridge/`) live in their own repository, [Anirban7733/bridge](https://github.com/Anirban7733/bridge), and use this site's `style.css` and `theme.js`.
 
 ## Deploy (first time)
 1. On github.com, create a **public** repo named exactly `<username>.github.io` (no README).
