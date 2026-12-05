@@ -186,3 +186,70 @@ nav { align-items: center; }
 /* Home: justified bio; links row sits below the bio/photo block */
 .home .bio p { text-align: justify; }
 .home #about > .links { margin-top: 1.8rem; }
+
+/* Interests page: link card to the bridge lessons, to the right of the Bridge text */
+:root {
+  --fc-felt: #f2e9d6; --fc-edge: #d9cbab; --fc-face: #fffdf8; --fc-face-edge: #d2c7af;
+  --fc-black: #1f2328; --fc-red: #c2132f;
+  --fc-shadow: 0 1px 2px rgba(70, 50, 10, .07), 0 6px 18px rgba(70, 50, 10, .08);
+  --fc-shadow-hover: 0 2px 4px rgba(70, 50, 10, .08), 0 12px 28px rgba(70, 50, 10, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fc-felt: #2d2a24; --fc-edge: #4d463b; --fc-face: #ebe6da; --fc-face-edge: #a59d8d;
+    --fc-shadow: 0 8px 22px rgba(0, 0, 0, .45); --fc-shadow-hover: 0 12px 30px rgba(0, 0, 0, .55);
+  }
+}
+:root[data-theme="dark"] {
+  --fc-felt: #2d2a24; --fc-edge: #4d463b; --fc-face: #ebe6da; --fc-face-edge: #a59d8d;
+  --fc-shadow: 0 8px 22px rgba(0, 0, 0, .45); --fc-shadow-hover: 0 12px 30px rgba(0, 0, 0, .55);
+}
+.feature-split { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: start; }
+.feature-text > p:first-child { margin-top: 0; }
+.feature-card {
+  display: flex; flex-direction: column; gap: .2rem;
+  padding: 1.1rem 1.3rem 1.2rem;
+  color: var(--fg); background: var(--fc-felt);
+  border: 1px solid var(--fc-edge); border-radius: 10px;
+  box-shadow: var(--fc-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.feature-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--fc-shadow-hover); border-color: var(--accent); }
+.feature-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fc-fan { position: relative; display: block; height: 4.6rem; margin: .2rem 0 .7rem; }
+.fc-card {
+  position: absolute; left: 50%; top: .3rem;
+  width: 2.6rem; height: 3.7rem; margin-left: -1.3rem;
+  padding: .15rem .3rem; border-radius: 5px;
+  background: var(--fc-face); border: 1px solid var(--fc-face-edge);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  font: 600 .95rem/1.05 var(--serif); text-align: left;
+  transform-origin: 50% 120%;
+  transition: transform .25s ease;
+}
+.fc-card i { display: block; font-style: normal; font-size: 1.35rem; line-height: 1.2; text-align: center; margin-top: .1rem; }
+.fc-black { color: var(--fc-black); }
+.fc-red { color: var(--fc-red); }
+.fc-card:nth-child(1) { transform: translateX(-2.1rem) rotate(-15deg); }
+.fc-card:nth-child(2) { transform: translateX(-.7rem) rotate(-5deg); }
+.fc-card:nth-child(3) { transform: translateX(.7rem) rotate(5deg); }
+.fc-card:nth-child(4) { transform: translateX(2.1rem) rotate(15deg); }
+.feature-card:hover .fc-card:nth-child(1) { transform: translateX(-2.5rem) rotate(-19deg); }
+.feature-card:hover .fc-card:nth-child(2) { transform: translateX(-.85rem) rotate(-6deg); }
+.feature-card:hover .fc-card:nth-child(3) { transform: translateX(.85rem) rotate(6deg); }
+.feature-card:hover .fc-card:nth-child(4) { transform: translateX(2.5rem) rotate(19deg); }
+.fc-kicker { font-family: var(--sans); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fc-title { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+.fc-text { font-size: .98rem; line-height: 1.45; margin-top: .25rem; }
+.fc-first { font-family: var(--sans); font-size: .82rem; color: var(--muted); margin-top: .45rem; }
+.fc-cta { font-family: var(--sans); font-size: .9rem; font-weight: 600; color: var(--accent); margin-top: .7rem; }
+.fc-cta span { display: inline-block; transition: transform .2s ease; }
+.feature-card:hover .fc-cta span { transform: translateX(3px); }
+@media (max-width: 820px) {
+  .feature-split { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .feature-card { max-width: 22rem; margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card, .fc-card, .fc-cta span { transition: none; }
+  .feature-card:hover { transform: none; }
+}
