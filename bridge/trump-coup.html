@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trump coup | Bridge practice | Anirban Nath</title>
+  <meta name="description" content="Bridge card-play lesson on the trump coup: what it is, when it is used, how to recognise it, a worked example and interactive exercises.">
+  <link rel="stylesheet" href="../style.css?v=17">
+  <link rel="stylesheet" href="bridge.css?v=10">
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../cv.html">CV</a>
+      <a href="../interests.html" class="current">Other interests</a>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+
+  <p class="crumb"><a href="index.html">Bridge lessons</a> &middot; Card play</p>
+  <h1>Trump coup</h1>
+  <p class="lede">How to finesse a defender's trump honour when dummy has no trumps left to lead.</p>
+  <p class="note">Throughout, you are South (declarer), North is dummy, and East holds the trump honour you would like to finesse.</p>
+
+  <!-- ============ WHAT IT IS ============ -->
+  <section id="what">
+    <h2>What it is</h2>
+    <div class="lesson-split">
+      <div class="ls-a">
+        <p>A trump coup is a way to capture a defender's trump honour that you would normally pick up with a finesse,
+          at a point in the hand where you can no longer lead trumps from dummy.</p>
+        <p>Suppose that, with two tricks left in a hand, the position is as in the diagram. Spades are trumps. You hold
+          ♠AQ, East holds ♠K9, and dummy, which has no trumps left, is on lead. If dummy still had a trump, you would
+          lead it and finesse the queen. Instead dummy leads a diamond. East has to play a trump before you do, and you
+          win both tricks whatever he plays:</p>
+      </div>
+
+      <div class="ls-fig">
+        <div class="bt" data-kind="diagram" data-src="d-basic"></div>
+        <script type="application/json" id="d-basic">
+        {
+          "deal": "N:..76. K9... AQ... .T.K.",
+          "contract": "6S", "declarer": "S", "leader": "N",
+          "badge": false, "showTurn": true, "emptyVoids": true, "portrait": true,
+          "caption": "Spades are trumps and dummy is on lead with two tricks to go."
+        }
+        </script>
+      </div>
+
+      <div class="ls-b">
+        <ul>
+          <li>If East plays the ♠9, you overruff with the ♠Q, and your ♠A beats his ♠K at the last trick.</li>
+          <li>If East plays the ♠K, you overruff with the ♠A, and your ♠Q wins the last trick.</li>
+        </ul>
+        <p>So the aim of a trump coup is to arrange that near the end of the hand you and East hold <em>only trumps</em>,
+          the same number each, and the lead is in dummy. If instead you had to lead from your hand, East's ♠K would take
+          a trick. Strictly, what matters is that East plays to the trick before you, so a lead from West works too; in
+          practice you plan for dummy to have the lead.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHEN IT IS USED ============ -->
+  <section id="when">
+    <h2>When it is used</h2>
+    <p>You need a trump coup when all three of these hold:</p>
+    <ol>
+      <li><strong>A trump finesse would work.</strong> East holds the missing honour and you hold the cards around it
+        (♠AQ against the ♠K, or ♠KJ against the ♠Q once the ace is gone).</li>
+      <li><strong>You cannot lead trumps from dummy any more</strong>, usually because dummy has run out of them.</li>
+      <li><strong>You cannot afford to lose a trump trick.</strong></li>
+    </ol>
+    <p>Leading trumps from your own hand does not work here: a small trump lets East win the trick, the queen is
+      covered by the king, and if you cash the ace East's king is still guarded.</p>
+    <p>To make the coup work:</p>
+    <ul>
+      <li><strong>Take every trump finesse you can from dummy first.</strong> Each one needs dummy on lead and removes
+        one of East's small trumps. The coup replaces the last finesse, the one for which dummy has no trump left.
+        By then East must hold the honour and exactly one other trump. In the usual ending you overruff in your hand
+        on the coup trick and hold only trumps, so the coup can do the work of only one finesse.</li>
+      <li><strong>Equal trump length.</strong> At the end you must hold exactly as many trumps as East. If you have more,
+        you shorten your trumps by ruffing in your own hand (a <em>trump reduction</em>). Ruff low, so that your top
+        trumps stay together.</li>
+      <li><strong>Entries to dummy.</strong> When West shows out, your trump has just won the trick, so you are in your
+        own hand. Every dummy lead you still need costs an entry: one for each remaining finesse, one for each ruff,
+        and one for the final lead.</li>
+      <li><strong>On the final lead, East must have to play a trump in front of you.</strong> Either he has only trumps
+        left, and then dummy's card can be anything (in the example below it loses to West's ♦K). Or dummy leads a
+        winner: if East discards, dummy keeps the lead and leads again; if he ruffs low, you overruff and your ace
+        drops his king. Leading winners works only while you still have a side card to discard; otherwise you would
+        have to ruff dummy's winner yourself.</li>
+    </ul>
+    <p>Sometimes the only cards you can ruff are winners. You ruff them anyway; that version is called a
+      <em>grand coup</em> (Exercise 4).</p>
+  </section>
+
+  <!-- ============ RECOGNISING IT ============ -->
+  <section id="recognise">
+    <h2>How to recognise it</h2>
+    <p>The typical moment: you take a trump finesse from dummy, it wins, and on the same or the next round West shows out.
+      Now you know exactly which trumps East has left, and you can see that dummy will run out of trumps before East
+      does. Before you play another card, count:</p>
+    <ol class="checklist">
+      <li><strong>East's trumps.</strong> How many does he have left?</li>
+      <li><strong>Your trumps.</strong> Your count minus East's is the number of ruffs you need in your own hand.</li>
+      <li><strong>Entries to dummy.</strong> You are in your hand at this point, since your trump won the trick. You
+        need one entry for each trump finesse you still want to take from dummy, one for each ruff, and one for the
+        final lead. Are there enough of them, and can you reach each one?</li>
+      <li><strong>East's side cards.</strong> In which suits does East still have cards? Plan to play those suits
+        before the final lead from dummy.</li>
+    </ol>
+    <p>Look out for this whenever dummy is short in trumps (one or two) and you hold a long trump suit headed by a
+      tenace such as A-Q. The ruffs and entries are usually needed soon after the trump break shows up, so make the
+      count then, not at trick 11.</p>
+  </section>
+
+  <!-- ============ EXAMPLE ============ -->
+  <section id="example">
+    <h2>Examples</h2>
+
+    <h3>Example 1: shortening your trumps</h3>
+    <p><strong>6♠ by South. West leads the ♦A.</strong> Step through the play with the buttons or the arrow keys.</p>
+
+    <div class="bt" data-kind="replay" data-src="d-example"></div>
+    <script type="application/json" id="d-example">
+    {
+      "deal": "N:65.AKQ.76543.AKQ K987.765.T98.T65 AQJT32.432.2.432 4.JT98.AKQJ.J987",
+      "contract": "6S", "declarer": "S",
+      "play": ["DA D3 D8 D2", "HJ HQ H5 H2", "S5 S7 ST S4", "C2 C7 CA C5", "S6 S8 SJ C8",
+               "H3 H8 HK H6", "D4 D9 S2 DJ", "C3 C9 CK C6", "D5 DT S3 DQ", "H4 H9 HA H7",
+               "CQ CT C4 CJ", "D6 S9 SQ DK", "SA HT D7 SK"],
+      "notes": [
+        "**6♠ by South.** West leads the ♦A. That is the defence's trick; to make 12 tricks you cannot also lose a trick to the ♠K.",
+        "Trick 1: West's ♦A wins and your singleton ♦2 falls. From now on you can ruff diamonds in your hand.",
+        "Trick 2: West switches to the ♥J. Win it in dummy with the ♥Q, so that you can lead a trump from dummy.",
+        "Trick 3: ♠5 from dummy. East plays low and your ♠10 wins the finesse. West follows with the ♠4.",
+        "Trick 4: back to dummy with the ♣A to repeat the finesse.",
+        "Trick 5: ♠6, East plays the ♠8, your ♠J wins, and West discards. East started with ♠K987 and still has ♠K9. Dummy has no trumps left.\n\nIf you cash the ♠A now, East's ♠K takes a trick and you make 11. Count instead. You have ♠AQ32, four trumps; East has two. You must ruff twice in your hand and then have dummy lead at trick 12. That takes three more entries to dummy (one for each ruff, one for the final lead): the ♥K, ♣K and ♥A. The ♣Q you can cash while you are in dummy.",
+        "Trick 6: cross to the ♥K.",
+        "Trick 7: lead a diamond from dummy and ruff it with the ♠2. Ruff low: the ♠A and ♠Q have to stay together. East follows.",
+        "Trick 8: back to dummy with the ♣K.",
+        "Trick 9: another diamond, ruffed with the ♠3. You now hold ♠AQ, the same number of trumps as East.",
+        "Trick 10: cross to dummy for the last time with the ♥A.",
+        "Trick 11: cash the ♣Q. Your ♣4 and East's last club both go on it, so now you and East hold only trumps.\n\nIf dummy had led a diamond at this trick instead, East would ruff with the ♠9 while he still had a club. You would overruff, but your ♣4 would lose the last trick.",
+        "Trick 12: dummy leads a diamond. East has only ♠K9 and must play one of them before you. He plays the ♠9 and you overruff with the ♠Q. (Had he played the ♠K, you would take it with the ♠A.)",
+        "Trick 13: your ♠A wins the last trick. 12 tricks: 6♠ made."
+      ]
+    }
+    </script>
+
+    <h3>Example 2: dummy's long suit does the leading</h3>
+    <p>In Example 1, East had only trumps left at the end, so dummy's last lead could be any card. Often there is
+      another way. Dummy has a long suit of winners that you are void in, and leads them one after another. Each
+      time, East has to choose:</p>
+    <ul>
+      <li>If he discards, you discard too, and dummy is still on lead for the next round.</li>
+      <li>If he ruffs low, you overruff and cash your ace, which drops his king.</li>
+    </ul>
+    <p>Two things have to be in place. You must be void in dummy's suit: while you still hold a card in it you have to
+      follow suit, so you cannot overruff. And if East ruffs early, you are in your own hand after cashing the ace,
+      with some of dummy's winners still to cash. So you need a side-suit entry to dummy and a card in your hand to
+      reach it, and you keep that card until East has no side cards left.</p>
+    <p>This example starts after six tricks. From trick 8 on, each time dummy leads a diamond you choose whether East
+      ruffs or discards. Go back with ‹ Prev to try other choices.</p>
+
+    <div class="bt" data-kind="replay" data-src="d-example2"></div>
+    <script type="application/json" id="d-example2">
+    {
+      "deal": "N:A..AKQJT.A 987.K8..98 432.AQ..32 KQ..987.KQ",
+      "contract": "6H", "declarer": "S", "leader": "S",
+      "offset": { "tricks": 6, "ns": 5, "ew": 1 },
+      "play": ["S2 SQ SA S7", "DA"],
+      "steps": [0, 4, 5],
+      "notes": [
+        "**6♥ by South.** We join the hand after six tricks: you have won five and lost one, so you need all seven tricks that are left. You are on lead in your hand.\n\nHearts are trumps. You have ♥AQ, East has ♥K8, and dummy has no trumps. Dummy has five diamond winners, and you have no diamonds. Dummy's entries are the ♠A and the ♣A. Leading a trump from your hand would give East's ♥K a trick.",
+        "Trick 7: ♠2 to dummy's ♠A. Either black ace would do. What matters is that you keep the other one, here the ♣A, as a way back to dummy, and keep a club in your hand to reach it.",
+        "Trick 8: dummy leads the ♦A. East has no diamonds, and neither do you."
+      ],
+      "branch": {
+        "prompt": "What does East do?",
+        "options": [
+          {
+            "label": "He ruffs (the ♥8)",
+            "play": [
+              "H8 HQ D7 HA D8 DT HK C2 CQ CA C8 DK S8 S3 D9 DQ S9 S4 SK DJ C9 C3 CK"
+            ],
+            "steps": [
+              3,
+              7,
+              11,
+              15,
+              19,
+              23
+            ],
+            "notes": [
+              "Trick 8: East ruffs with the ♥8 and you overruff with the ♥Q. (Had he ruffed with the ♥K, you would overruff with the ♥A, and your ♥Q would be high.) Here being void in diamonds matters: with a diamond in your hand you would have to follow suit, and East's ruff would win the trick.",
+              "Trick 9: cash the ♥A at once. East's ♥K falls, and the defenders have no trumps left. Dummy discards the ♦10: it has to keep the ♣A.\n\nIf you went back to dummy first instead, East would still hold the ♥K, and against the best defence you would lose two of the last five tricks.",
+              "Trick 10: you are in your own hand, and dummy still has three diamond winners. The ♣2 to the ♣A gets you back. This is why you kept the ♣A and a club.",
+              "Trick 11: the ♦K. Dummy's diamonds are all high now; you discard the ♠3.",
+              "Trick 12: the ♦Q; you discard the ♠4.",
+              "Trick 13: the ♦J; you discard the ♣3. 12 tricks: 6♥ made."
+            ]
+          },
+          {
+            "label": "He discards (the ♠8)",
+            "play": [
+              "S8 S3 D7 DK"
+            ],
+            "notes": [
+              "Trick 8: East discards the ♠8, and you discard too, the ♠3. Do not ruff dummy's winner: you would be left with one trump against East's two, and his ♥K would take a trick. Dummy is still on lead.\n\nTrick 9: dummy leads the ♦K."
+            ],
+            "branch": {
+              "prompt": "What does East do this time?",
+              "options": [
+                {
+                  "label": "He ruffs (the ♥8)",
+                  "play": [
+                    "H8 HQ D8 HA CQ DT HK C2 CK CA C8 DQ S9 S4 D9 DJ C9 C3 SK"
+                  ],
+                  "steps": [
+                    3,
+                    7,
+                    11,
+                    15,
+                    19
+                  ],
+                  "notes": [
+                    "Trick 9: East ruffs with the ♥8 and you overruff with the ♥Q.",
+                    "Trick 10: cash the ♥A at once. East's ♥K falls, and the defenders have no trumps left. Dummy discards the ♦10: it has to keep the ♣A.",
+                    "Trick 11: you are in your own hand, and dummy still has two diamond winners. The ♣2 to the ♣A gets you back. This is why you kept the ♣A and a club.",
+                    "Trick 12: the ♦Q. Dummy's diamonds are all high now; you discard the ♠4.",
+                    "Trick 13: the ♦J; you discard the ♣3. 12 tricks: 6♥ made."
+                  ]
+                },
+                {
+                  "label": "He discards (the ♠9)",
+                  "play": [
+                    "S9 S4 D8 DQ"
+                  ],
+                  "notes": [
+                    "Trick 9: East discards the ♠9 and you discard the ♠4. Keep at least one club: East still has side cards, so he may yet ruff, and then you need a club to get back to dummy's ♣A.\n\nTrick 10: dummy leads the ♦Q."
+                  ],
+                  "branch": {
+                    "prompt": "What does East do this time?",
+                    "options": [
+                      {
+                        "label": "He ruffs (the ♥8)",
+                        "play": [
+                          "H8 HQ D9 HA CQ DT HK C2 CK CA C8 DJ C9 C3 SK"
+                        ],
+                        "steps": [
+                          3,
+                          7,
+                          11,
+                          15
+                        ],
+                        "notes": [
+                          "Trick 10: East ruffs with the ♥8 and you overruff with the ♥Q.",
+                          "Trick 11: cash the ♥A at once. East's ♥K falls, and the defenders have no trumps left. Dummy discards the ♦10: it has to keep the ♣A.",
+                          "Trick 12: you are in your own hand, and dummy still has one diamond winner. The ♣2 to the ♣A gets you back. This is why you kept the ♣A and a club.",
+                          "Trick 13: the ♦J. Dummy's diamonds are all high now; you discard the ♣3. 12 tricks: 6♥ made."
+                        ]
+                      },
+                      {
+                        "label": "He discards (the ♣9)",
+                        "play": [
+                          "C9 C2 D9 DJ"
+                        ],
+                        "notes": [
+                          "Trick 10: East discards the ♣9 and you discard the ♣2, keeping a club.\n\nTrick 11: dummy leads the ♦J."
+                        ],
+                        "branch": {
+                          "prompt": "What does East do this time?",
+                          "options": [
+                            {
+                              "label": "He ruffs (the ♥8)",
+                              "play": [
+                                "H8 HQ CQ HA SK DT HK C3 CK CA C8"
+                              ],
+                              "steps": [
+                                3,
+                                7,
+                                11
+                              ],
+                              "notes": [
+                                "Trick 11: East ruffs with the ♥8 and you overruff with the ♥Q.",
+                                "Trick 12: cash the ♥A at once. East's ♥K falls, and the defenders have no trumps left. Dummy discards the ♦10: it has to keep the ♣A.",
+                                "Trick 13: the ♣3 to dummy's ♣A takes the last trick. This is why you kept the ♣A and a club. 12 tricks: 6♥ made."
+                              ]
+                            },
+                            {
+                              "label": "He discards (the ♣8)",
+                              "play": [
+                                "C8 C3 CQ DT H8 HQ SK HA CK CA HK"
+                              ],
+                              "steps": [
+                                4,
+                                7,
+                                11
+                              ],
+                              "notes": [
+                                "Trick 11: East discards his last side card, the ♣8, and now holds only ♥K8. You can let the ♣3 go: two tricks are left, and you will not need dummy again.\n\nTrick 12: dummy leads the ♦10. East has only trumps, so this time he has no choice: he has to ruff in front of you.",
+                                "East plays the ♥8 and you overruff with the ♥Q. (Had he ruffed with the ♥K, you would take it with the ♥A, and your ♥Q would be high.)",
+                                "Trick 13: your ♥A takes East's ♥K. 12 tricks: 6♥ made."
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+    </script>
+  </section>
+
+  <!-- ============ EXERCISES ============ -->
+  <section id="exercises">
+    <h2>Exercises</h2>
+
+    <h3>Exercise 1: count before you play</h3>
+    <p><strong>6♠ by South.</strong> West cashes the ♣A and switches to the ♦J, which you win with dummy's ♦A.
+      You lead the ♠2 from dummy, East plays the ♠5, your ♠9 wins, and West discards a club. Answer the three questions,
+      then continue the hand on the same board.</p>
+
+    <div class="bt" data-kind="story" data-src="d-ex1"></div>
+    <script type="application/json" id="d-ex1">
+    {
+      "deal": "N:432.432.AKQ32.K2 K8765.765.T98.65 AQJT9.AKQ.654.43 .JT98.J7.AQJT987",
+      "contract": "6S", "declarer": "S", "show": ["N", "S"],
+      "play": ["CA C2 C5 C3", "DJ DA D8 D4", "S2 S5 S9 C7", "D5 D7 DK D9", "S3 S6 ST C8",
+               "D6 C9 DQ DT", "S4 S7 SJ CT", "HA H8 H2 H5", "HK H9 H3 H6", "HQ HT H4 H7",
+               "C4 CJ CK C6", "D3 S8 SQ CQ", "SA HJ D2 SK"],
+      "stages": [
+        {
+          "after": 3,
+          "next": "Continue the hand",
+          "questions": [
+            {
+              "type": "choice",
+              "text": "How many trumps does East have left?",
+              "options": ["2", "3", "4", "5"], "answer": 2,
+              "explain": "You and dummy started with eight spades, so the defenders had five. West has shown out, so East started with all five, ♠K8765, and has played the ♠5. He has ♠K876 left.",
+              "wrong": { "0": "Count the spades: you and dummy started with eight.", "1": "Count the spades: you and dummy started with eight.", "3": "East has already played one spade, the ♠5." }
+            },
+            {
+              "type": "choice",
+              "text": "How many times must you ruff in your own hand?",
+              "options": ["0", "1", "2"], "answer": 0,
+              "explain": "You have ♠AQJ10 left: four trumps, the same number as East. No reduction is needed. Each spade finesse from dummy uses one of your trumps and one of East's.",
+              "wrong": { "1": "Compare the counts: how many trumps do you have left?", "2": "Compare the counts: how many trumps do you have left?" }
+            },
+            {
+              "type": "choice",
+              "text": "Counting the final lead, how many more times do you need the lead in dummy?",
+              "options": ["2", "3", "4"], "answer": 1,
+              "explain": "Twice to lead spades for two more finesses, and once to lead at trick 12. Dummy has exactly three entries left: the ♦K, the ♦Q and the ♣K (high now that West has cashed the ♣A).",
+              "wrong": { "0": "Dummy has two spades left to lead, and you also need dummy on lead at trick 12.", "2": "No ruffs are needed, so you only need entries for the finesses and for the final lead." }
+            }
+          ]
+        },
+        {
+          "after": 7,
+          "next": "Play out the rest yourself",
+          "intro": "You go on as planned: ♦5 to the ♦K and a spade to your ♠10; ♦6 to the ♦Q and a spade to your ♠J. West discards clubs. East is down to ♠K8 in trumps and you have ♠AQ.",
+          "questions": [
+            {
+              "type": "card",
+              "text": "Trick 8: you are on lead. Which card do you play?",
+              "correct": ["HA", "HK", "HQ"],
+              "explain": "Cash your hearts first. In this deal East has three hearts, and each one he follows with is a side card gone. Then lead the ♣4 to dummy's ♣K at trick 11, which takes East's last club, and lead a diamond at trick 12. East then has only ♠K8 and has to play one in front of your ♠AQ.",
+              "feedback": {
+                "C4": "Too early. Dummy is on lead while East still has hearts: when dummy leads a diamond he discards a heart instead of ruffing. When dummy finally has to lead a heart, you win it in hand and must lead away from ♠AQ.",
+                "SA": "Leading a trump from your hand gives East's ♠K a trick.",
+                "SQ": "Leading a trump from your hand gives East's ♠K a trick."
+              }
+            }
+          ]
+        },
+        {
+          "play": true,
+          "next": "Show the whole hand",
+          "intro": "Finish the hand from trick 8. You play both your hand and dummy; the defenders see all four hands and always find the best defence.",
+          "success": "**6♠ made.** That is the trump coup: at the end East had only trumps and had to play one in front of your ♠AQ."
+        },
+        {
+          "walk": true, "start": 7,
+          "show": ["N", "E", "S", "W"],
+          "intro": "The whole hand. Step through the rest of the play, or go back to the start.",
+          "notes": [
+            "**6♠ by South.** West leads the ♣A.",
+            "Trick 1: West's ♣A wins. Dummy's ♣K is now high and will be an entry later.",
+            "Trick 2: West switches to the ♦J; dummy wins with the ♦A.",
+            "Trick 3: ♠2 to your ♠9, and West shows out. East has ♠K876 and you have ♠AQJ10: equal length, so no ruffs are needed, but you need three more entries to dummy (♦K, ♦Q, ♣K).",
+            "Trick 4: ♦5 to the ♦K.",
+            "Trick 5: ♠3 to your ♠10.",
+            "Trick 6: ♦6 to the ♦Q.",
+            "Trick 7: ♠4 to your ♠J. East is down to ♠K8.",
+            "Trick 8: cash the ♥A.",
+            "Trick 9: the ♥K.",
+            "Trick 10: the ♥Q. East has followed to all three hearts; his last side card is a club.",
+            "Trick 11: ♣4 to dummy's ♣K, which takes East's last club. East has only ♠K8.",
+            "Trick 12: dummy leads a diamond. East plays the ♠8 and you overruff with the ♠Q.",
+            "Trick 13: the ♠A wins. 12 tricks."
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <h3>Exercise 2: play it out</h3>
+    <p><strong>5♥ by South.</strong> West cashes the ♣A and ♣K and continues with the ♣Q. Play the rest of the hand:
+      you choose the cards from both your hand and dummy. The defenders see all four hands and always find the best
+      defence.</p>
+
+    <div class="bt" data-kind="play" data-src="d-ex2"></div>
+    <script type="application/json" id="d-ex2">
+    {
+      "deal": "N:AKQ.64.A543.7654 765.K875.76.JT98 432.AQJ932.K2.32 JT98.T.QJT98.AKQ",
+      "contract": "5H", "declarer": "S",
+      "pre": ["CA C4 C8 C2", "CK C5 C9 C3", "CQ"],
+      "hint": "Ruff the club low. Then take trump finesses from dummy, and if West shows out, stop and count: East's trumps, your trumps, and dummy's entries, before you play another card.",
+      "success": "**5♥ made.** You shortened your trumps to match East's and had dummy on lead at trick 12. That is the trump coup.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "startTrick": 2,
+        "show": ["N", "E", "S", "W"],
+        "play": ["CA C4 C8 C2", "CK C5 C9 C3", "CQ C6 CT H2", "S2 S8 SA S5", "H4 H5 HJ HT",
+                 "S3 S9 SK S6", "H6 H7 H9 D8", "S4 ST SQ S7", "C7 CJ H3 D9", "DK DT D3 D6",
+                 "D2 DJ DA D7", "D4 H8 HQ DQ", "HA SJ D5 HK"],
+        "notes": [
+          "", "",
+          "After two tricks: West has cashed the ♣A and ♣K and now leads the ♣Q.",
+          "Trick 3: ruff with the ♥2. Ruff low: you may need all your high trumps. If you discard instead, you lose this trick; if you ruff with an honour, you lose a trump trick later.",
+          "Trick 4: cross to the ♠A so that you can lead a trump from dummy.",
+          "Trick 5: ♥4 from dummy. East plays the ♥5, your ♥J wins, and West follows with the ♥10.",
+          "Trick 6: back to dummy with the ♠K.",
+          "Trick 7: ♥6. East plays the ♥7, your ♥9 wins, and West discards. East has ♥K8 left; you have ♥AQ3.\n\nOne ruff brings you down to ♥AQ. You need two more entries to dummy, one to lead a club for the ruff and one for the lead at trick 12: the ♠Q and the ♦A. Your ♦K has to be cashed before you use the ♦A.",
+          "Trick 8: cross with the ♠Q.",
+          "Trick 9: lead dummy's last club and ruff it with the ♥3. East follows.",
+          "Trick 10: cash the ♦K first. If you led the ♦2 to the ♦A now, then on dummy's next diamond East would follow, your ♦K would have to win the trick, and you would be on lead with ♥AQ.",
+          "Trick 11: now the ♦2 to dummy's ♦A. East follows with his last diamond.",
+          "Trick 12: dummy leads a diamond. East has only ♥K8; he plays the ♥8 and you overruff with the ♥Q.",
+          "Trick 13: the ♥A wins. 11 tricks: 5♥ made.\n\nWest's third club helped you: it shortened your trumps once for free. Had West switched to a spade or a diamond at trick 3, you would have needed two ruffs in your hand and one more entry to dummy than you have, and against the best defence 5♥ would go down."
+        ]
+      }
+    }
+    </script>
+
+    <h3>Exercise 3: let dummy's hearts do the leading</h3>
+    <p><strong>6♠ by South.</strong> We join the hand after five tricks: you have won four and lost one, and you are on
+      lead in your hand. You need all eight tricks that are left. West showed out of spades earlier, so East's two
+      trumps are the ♠K9. You have ♠AQ, and dummy has no trumps. Dummy has ♥AKQJ10, and you have no hearts.</p>
+
+    <div class="bt" data-kind="play" data-src="d-ex3"></div>
+    <script type="application/json" id="d-ex3">
+    {
+      "deal": "N:.AKQJT.A.A4 K9.7.987.98 AQ..532.732 .986.KQJ.KQ",
+      "contract": "6S", "declarer": "S", "leader": "S",
+      "offset": { "tricks": 5, "ns": 4, "ew": 1 },
+      "hints": [
+        "Dummy's hearts can do the leading. You have no hearts, so on each one you can overruff East if he ruffs, or discard if he discards.",
+        "You need one entry to dummy now. If East ruffs a heart early, you overruff and cash the ♠A, and then you need a second entry to get back to the rest of the hearts. Which entry should you keep for that, and which card in your hand must you keep to reach it?"
+      ],
+      "success": "**6♠ made.** Dummy's hearts did the leading, and you kept a way back to dummy in case East ruffed early.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "show": ["N", "E", "S", "W"],
+        "play": ["D2 DJ DA D7", "HA H7 D3 H6", "HK"],
+        "steps": [0, 4, 8, 9],
+        "notes": [
+          "**Count first.** East has ♠K9 and you have ♠AQ: the same length, so no ruffs are needed. Dummy has no trumps, but it has five heart winners and you have no hearts, so dummy can lead hearts until East either ruffs or runs out of side cards.\n\nDummy has two entries, the ♦A and the ♣A. Use one to get there, and keep the other for the case where East ruffs early.",
+          "Trick 6: ♦2 to dummy's ♦A. (Leading a club to the ♣A works as well; then the ♦A is the entry to keep.) Do not cash the ♣A while you are in dummy: it is your way back.",
+          "Trick 7: the ♥A. East follows, and you discard the ♦3. Do not ruff dummy's winner: you would be left with one trump against East's two.",
+          "Trick 8: the ♥K. East has no hearts left."
+        ],
+        "branch": {
+          "prompt": "What does East do?",
+          "options": [
+            {
+              "label": "He ruffs (the ♠9)",
+              "play": [
+                "S9 SQ H8 SA DQ C4 SK C2 CQ CA C8 HQ D8 D5 H9 HJ D9 C7 DK HT C9 C3 CK"
+              ],
+              "steps": [
+                3,
+                7,
+                11,
+                15,
+                19,
+                23
+              ],
+              "notes": [
+                "Trick 8: East ruffs with the ♠9 and you overruff with the ♠Q.",
+                "Trick 9: cash the ♠A at once. East's ♠K falls. Dummy discards the ♣4, keeping the ♣A.",
+                "Trick 10: the ♣2 to dummy's ♣A, the entry you kept.",
+                "Trick 11: the ♥Q. Dummy's hearts are all high now; you discard the ♦5.",
+                "Trick 12: the ♥J; you discard the ♣7.",
+                "Trick 13: the ♥10; you discard the ♣3. 12 tricks: 6♠ made."
+              ]
+            },
+            {
+              "label": "He discards (the ♦9)",
+              "play": [
+                "D9 D5 H8 HQ"
+              ],
+              "notes": [
+                "Trick 8: East discards the ♦9, and you discard the ♦5. Do not ruff dummy's winner: you would be left with one trump against East's two. Dummy is still on lead.\n\nTrick 9: dummy leads the ♥Q."
+              ],
+              "branch": {
+                "prompt": "What does East do this time?",
+                "options": [
+                  {
+                    "label": "He ruffs (the ♠9)",
+                    "play": [
+                      "S9 SQ H9 SA DQ C4 SK C2 CQ CA C8 HJ D8 C7 DK HT C9 C3 CK"
+                    ],
+                    "steps": [
+                      3,
+                      7,
+                      11,
+                      15,
+                      19
+                    ],
+                    "notes": [
+                      "Trick 9: East ruffs with the ♠9 and you overruff with the ♠Q.",
+                      "Trick 10: cash the ♠A at once. East's ♠K falls. Dummy discards the ♣4, keeping the ♣A.",
+                      "Trick 11: the ♣2 to dummy's ♣A, the entry you kept.",
+                      "Trick 12: the ♥J. Dummy's hearts are all high now; you discard the ♣7.",
+                      "Trick 13: the ♥10; you discard the ♣3. 12 tricks: 6♠ made."
+                    ]
+                  },
+                  {
+                    "label": "He discards (the ♦8)",
+                    "play": [
+                      "D8 C7 H9 HJ"
+                    ],
+                    "notes": [
+                      "Trick 9: East discards the ♦8 and you discard the ♣7. Keep at least one club while East still has side cards: if he ruffs later, it is your way back to the ♣A.\n\nTrick 10: dummy leads the ♥J."
+                    ],
+                    "branch": {
+                      "prompt": "What does East do this time?",
+                      "options": [
+                        {
+                          "label": "He ruffs (the ♠9)",
+                          "play": [
+                            "S9 SQ DQ SA CQ C4 SK C2 CK CA C8 HT C9 C3 DK"
+                          ],
+                          "steps": [
+                            3,
+                            7,
+                            11,
+                            15
+                          ],
+                          "notes": [
+                            "Trick 10: East ruffs with the ♠9 and you overruff with the ♠Q.",
+                            "Trick 11: cash the ♠A at once. East's ♠K falls. Dummy discards the ♣4, keeping the ♣A.",
+                            "Trick 12: the ♣2 to dummy's ♣A, the entry you kept.",
+                            "Trick 13: the ♥10. Dummy's hearts are all high now; you discard the ♣3. 12 tricks: 6♠ made."
+                          ]
+                        },
+                        {
+                          "label": "He discards (the ♣9)",
+                          "play": [
+                            "C9 C3 DQ HT"
+                          ],
+                          "notes": [
+                            "Trick 10: East discards the ♣9 and you discard the ♣3, keeping a club.\n\nTrick 11: dummy leads the ♥10."
+                          ],
+                          "branch": {
+                            "prompt": "What does East do this time?",
+                            "options": [
+                              {
+                                "label": "He ruffs (the ♠9)",
+                                "play": [
+                                  "S9 SQ CQ SA DK C4 SK C2 CK CA C8"
+                                ],
+                                "steps": [
+                                  3,
+                                  7,
+                                  11
+                                ],
+                                "notes": [
+                                  "Trick 11: East ruffs with the ♠9 and you overruff with the ♠Q.",
+                                  "Trick 12: cash the ♠A at once. East's ♠K falls. Dummy discards the ♣4, keeping the ♣A.",
+                                  "Trick 13: the ♣2 to dummy's ♣A, the entry you kept. 12 tricks: 6♠ made."
+                                ]
+                              },
+                              {
+                                "label": "He discards (the ♣8)",
+                                "play": [
+                                  "C8 C2 CQ C4 S9 SQ CK SA DK CA SK"
+                                ],
+                                "steps": [
+                                  4,
+                                  7,
+                                  11
+                                ],
+                                "notes": [
+                                  "Trick 11: East discards his last side card, the ♣8, and now holds only ♠K9. You can let your last club go.\n\nTrick 12: dummy leads the ♣4. It is not a winner, but that does not matter: East has only trumps and has to play one in front of you.",
+                                  "East plays the ♠9 and you overruff with the ♠Q. (Had he played the ♠K, you would take it with the ♠A, and your ♠Q would be high.)",
+                                  "Trick 13: the ♠A takes the ♠K. 12 tricks: 6♠ made."
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+    </script>
+
+    <h3>Exercise 4: nothing to ruff but winners</h3>
+    <p><strong>6♠ by South.</strong> We join the hand after six tricks: you have won five and lost one, and you are on
+      lead in your hand. You need all seven tricks that are left. West showed out of spades earlier, so East holds
+      the last three trumps, ♠K98. You have ♠AQJ3, and dummy has the ♠4. If you get stuck, the hints come one at a
+      time.</p>
+
+    <div class="bt" data-kind="play" data-src="d-ex4"></div>
+    <script type="application/json" id="d-ex4">
+    {
+      "deal": "N:4.AKQ.AK.A K98.7.98.9 AQJ3..32.2 .JT9.QJ.KQ",
+      "contract": "6S", "declarer": "S", "leader": "S",
+      "offset": { "tricks": 6, "ns": 5, "ew": 1 },
+      "hints": [
+        "Count trumps. Dummy's ♠4 lets you take one finesse. After it, how many trumps will you have, and how many will East have?",
+        "After the finesse you will have ♠AQ3 and East ♠K9, so you must ruff once in your hand. But dummy has no losers for you to ruff: the ♥AKQ, ♦AK and ♣A are all winners.",
+        "Ruff one of dummy's heart winners anyway: that is a **grand coup**. Then count entries. Dummy must be on lead once for the finesse, once for the ruff and once for the final lead, and its entries are the ♦A, ♦K and ♣A: exactly three. (The hearts are not entries, since you have no hearts to lead to them.)"
+      ],
+      "success": "**6♠ made.** You ruffed one of dummy's winners to bring your trumps down to East's length. That is a grand coup.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "show": ["N", "E", "S", "W"],
+        "play": ["D2 DJ DA D8", "S4 S8 SJ HT", "D3 DQ DK D9", "HA H7 S3 H9", "C2 CQ CA C9", "HK S9 SQ HJ", "SA CK HQ SK"],
+        "steps": [0, 4, 8, 12, 16, 20, 24, 28],
+        "notes": [
+          "**Count trumps.** East has ♠K98. You have ♠AQJ3 and dummy has the ♠4, which gives you one finesse. After it you hold ♠AQ3 against East's ♠K9: one trump too many for the coup, so you must ruff once in your hand.\n\n**What can you ruff?** Every card dummy could lead is a winner: the ♥AKQ (you have no hearts), the ♦AK and the ♣A. Ruffing one of dummy's winners to shorten your trumps is called a **grand coup**.\n\n**Entries.** Dummy must be on lead three more times: for the finesse, for the ruff, and for the final lead. Its entries are the ♦A, ♦K and ♣A, exactly three. The hearts are not entries, since you have no hearts to lead to them.",
+          "Trick 7: ♦2 to the ♦A, the first entry.",
+          "Trick 8: the ♠4. East plays the ♠8, your ♠J wins, and West discards a heart. You hold ♠AQ3, East ♠K9. Do not lead a trump from your hand now: against the best defence that loses a trick.",
+          "Trick 9: ♦3 to the ♦K, the second entry.",
+          "Trick 10: dummy leads the ♥A, and you ruff it with the ♠3. This is the grand coup. Trumping your own winner costs nothing here: you still win the trick, and the ♠3 is the card you needed to get rid of. You now hold ♠AQ, the same number of trumps as East.\n\nIf you discarded the ♣2 instead, you would still hold three trumps, and against the best defence you would lose a trick. Ruff low: the ♠A and ♠Q have to stay together.",
+          "Trick 11: ♣2 to the ♣A, the third entry. East follows with his last side card.",
+          "Trick 12: dummy leads the ♥K. East has only ♠K9 and must ruff in front of you. He plays the ♠9 and you overruff with the ♠Q.",
+          "Trick 13: the ♠A takes the ♠K. 12 tricks: 6♠ made.\n\nThe order of the middle tricks is flexible: you could also ruff a heart first and take the finesse afterwards. What matters is that each of dummy's three entries is used for exactly one of the three jobs."
+        ]
+      }
+    }
+    </script>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Anirban Nath</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../theme.js?v=1"></script>
+<script src="bridge.js?v=9"></script>
+</body>
+</html>
