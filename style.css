@@ -157,16 +157,20 @@ nav a.current { color: var(--accent); }
 /* photo spans exactly from the top of the bio to its last line */
 .home .photo { position: relative; }
 .home .photo img {
-  position: absolute; top: 0; left: clamp(0px, calc(100% - 14rem), 1.5rem);
-  height: 100%; width: 14rem; max-width: 100%; object-fit: cover; object-position: 50% 30%;
+  position: absolute; top: 0; left: 1.5rem;
+  /* 3:4 portrait: as tall as the bio when the column is wide enough, otherwise as wide as the column */
+  aspect-ratio: 3 / 4; width: auto; max-width: none;
+  height: 100%; height: min(100cqh, (100cqw - 1.5rem) * 4 / 3);
+  object-fit: cover; object-position: 50% 30%;
 }
+@media (min-width: 641px) { .home .photo { container-type: size; } }
 .home .bio p { line-height: 1.75; margin: 0 0 1.25rem; }
 .home .links { margin-top: 1.8rem; gap: .4rem 1.5rem; }
 @media (max-width: 640px) {
   .home main { min-height: 0; display: block; }
   .home h1 { font-size: 2rem; }
   .home .about { grid-template-columns: 1fr; gap: 1.4rem; }
-  .home .photo img { position: static; width: 12rem; height: auto; }
+  .home .photo img { position: static; width: 12rem; height: auto; aspect-ratio: 4 / 5; }
 }
 
 /* Dark mode toggle */
