@@ -1,0 +1,2898 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surrounding play | Bridge practice | Anirban Nath</title>
+  <meta name="description" content="Bridge defence: the surrounding play, which card to lead when two of your cards sit on either side of one of dummy's, with worked examples and hands to play out.">
+  <style>
+:root {
+  --bg: #fdfdfc;
+  --fg: #1f2328;
+  --muted: #5f6670;
+  --accent: #a51c30;          /* Harvard crimson; change freely */
+  --rule: #e4e4e2;
+  --card: #f4f4f2;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a;
+    --fg: #e6e6e3;
+    --muted: #9aa0a8;
+    --accent: #e0707f;
+    --rule: #2c3036;
+    --card: #1e2125;
+  }
+}
+:root[data-theme="dark"] {
+    --bg: #15171a;
+    --fg: #e6e6e3;
+    --muted: #9aa0a8;
+    --accent: #e0707f;
+    --rule: #2c3036;
+    --card: #1e2125;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: flex-end; gap: .25rem 1rem;
+  padding-top: .8rem; padding-bottom: .8rem;
+}
+.brand { font-weight: 600; color: var(--fg); font-size: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-family: var(--sans); font-size: .92rem; }
+nav a { color: var(--muted); }
+nav a:hover { color: var(--accent); text-decoration: none; }
+
+/* Sections */
+section { padding: 2.5rem 0 1rem; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: none; }
+h1 { font-size: 2.4rem; font-weight: 600; margin: 0 0 .2rem; line-height: 1.2; }
+h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 1rem; }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 16rem; gap: 2.5rem; align-items: start; margin-top: 1.2rem; }
+.about .bio p:first-child { margin-top: 0; }
+.photo img, .photo-placeholder {
+  width: 100%; aspect-ratio: 4 / 5; height: auto;
+  border-radius: 6px; object-fit: cover; display: block;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+.photo-placeholder {
+  background: var(--card); color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; font-family: var(--sans); border: 1px solid var(--rule);
+}
+.role { color: var(--muted); margin-top: 0; font-family: var(--sans); font-size: .95rem; }
+.interests { margin-top: -.4rem; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-family: var(--sans); font-size: .95rem; }
+
+/* Publications */
+.note { color: var(--muted); font-size: .9rem; margin-top: -.5rem; }
+.pubs { padding-left: 1.6rem; }
+.pubs li { margin-bottom: 1.1rem; }
+.pub-title { font-weight: 600; }
+.pub-authors { color: var(--fg); }
+.pub-venue { color: var(--muted); font-style: italic; }
+.pub-links { font-family: var(--sans); font-size: .85rem; margin-left: .5rem; }
+.pub-links a { margin-right: .6rem; }
+.pub-links a::before { content: "["; color: var(--muted); }
+.pub-links a::after  { content: "]"; color: var(--muted); }
+
+/* Teaching */
+.teaching { list-style: none; padding: 0; }
+.teaching li { margin-bottom: .8rem; display: flex; flex-direction: column; }
+.course { font-weight: 600; }
+.term { color: var(--muted); font-size: .95rem; }
+
+/* Footer */
+.site-footer { color: var(--muted); font-family: var(--sans); font-size: .85rem; padding: 2rem 0; }
+
+/* Mobile */
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .about { grid-template-columns: 1fr; gap: 1.2rem; }
+  .photo { order: -1; }
+  .photo img, .photo-placeholder { width: 12rem; }
+  .photo-placeholder { font-size: 3rem; }
+  h1 { font-size: 1.7rem; }
+}
+
+/* Added: work in progress, plain lists */
+h3 { font-size: 1.1rem; font-weight: 600; margin: 1.6rem 0 .6rem; }
+.wip { padding-left: 1.2rem; }
+.wip li { margin-bottom: .9rem; }
+.pub-desc { color: var(--muted); font-size: .95rem; }
+.plain { padding-left: 1.2rem; }
+.plain li { margin-bottom: .35rem; }
+
+/* Plain-language paper summaries */
+.pub-summary { margin: .35rem 0 0; font-size: .95rem; color: var(--fg); max-width: 46rem; }
+
+/* Summary toggle, styled like the [arXiv] links */
+.pub-toggle {
+  font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+  cursor: pointer; margin-right: .6rem;
+}
+.pub-toggle:hover { text-decoration: underline; }
+.pub-toggle::before { content: "["; color: var(--muted); }
+.pub-toggle::after  { content: "]"; color: var(--muted); }
+.pub-toggle[aria-expanded="true"] { font-weight: 600; }
+
+/* Other interests page */
+nav a.current { color: var(--accent); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; display: block; }
+.gallery figcaption { color: var(--muted); font-size: .9rem; margin-top: .3rem; }
+
+/* Research page: larger section headings */
+.research h2 { font-size: 2rem; margin-bottom: 1.2rem; }
+.research h2.wip-heading { margin-top: 2.5rem; }
+@media (max-width: 640px) { .research h2 { font-size: 1.6rem; } }
+
+/* Home page: more breathing room, block centred vertically in the window */
+.home main {
+  min-height: calc(100vh - 9rem);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.home #about { padding: 2rem 0 3rem; }
+.home h1 { font-size: 2.8rem; margin-bottom: .4rem; }
+.home .about { grid-template-columns: minmax(0, 41rem) minmax(12rem, 1fr); gap: 2.5rem; align-items: stretch; margin-top: 1.6rem; }
+.home .bio > :last-child { margin-bottom: 0; }
+/* photo spans exactly from the top of the bio to its last line */
+.home .photo { position: relative; }
+.home .photo img {
+  position: absolute; top: 0; left: clamp(0px, calc(100% - 14rem), 1.5rem);
+  height: 100%; width: 14rem; max-width: 100%; object-fit: cover; object-position: 50% 30%;
+}
+.home .bio p { line-height: 1.75; margin: 0 0 1.25rem; }
+.home .links { margin-top: 1.8rem; gap: .4rem 1.5rem; }
+@media (max-width: 640px) {
+  .home main { min-height: 0; display: block; }
+  .home h1 { font-size: 2rem; }
+  .home .about { grid-template-columns: 1fr; gap: 1.4rem; }
+  .home .photo img { position: static; width: 12rem; height: auto; }
+}
+
+/* Dark mode toggle */
+.theme-toggle {
+  background: none; border: 1px solid var(--rule); border-radius: 999px;
+  width: 2rem; height: 2rem; padding: 0; cursor: pointer; color: var(--muted);
+  display: inline-flex; align-items: center; justify-content: center; align-self: center;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 1rem; height: 1rem; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+.header-inner { align-items: center; }
+nav { align-items: center; }
+
+/* Home: justified bio; links row sits below the bio/photo block */
+.home .bio p { text-align: justify; }
+.home #about > .links { margin-top: 1.8rem; }
+
+/* Interests page: link card to the bridge lessons, to the right of the Bridge text */
+:root {
+  --fc-felt: #f2e9d6; --fc-edge: #d9cbab; --fc-face: #fffdf8; --fc-face-edge: #d2c7af;
+  --fc-black: #1f2328; --fc-red: #c2132f;
+  --fc-shadow: 0 1px 2px rgba(70, 50, 10, .07), 0 6px 18px rgba(70, 50, 10, .08);
+  --fc-shadow-hover: 0 2px 4px rgba(70, 50, 10, .08), 0 12px 28px rgba(70, 50, 10, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fc-felt: #2d2a24; --fc-edge: #4d463b; --fc-face: #ebe6da; --fc-face-edge: #a59d8d;
+    --fc-shadow: 0 8px 22px rgba(0, 0, 0, .45); --fc-shadow-hover: 0 12px 30px rgba(0, 0, 0, .55);
+  }
+}
+:root[data-theme="dark"] {
+  --fc-felt: #2d2a24; --fc-edge: #4d463b; --fc-face: #ebe6da; --fc-face-edge: #a59d8d;
+  --fc-shadow: 0 8px 22px rgba(0, 0, 0, .45); --fc-shadow-hover: 0 12px 30px rgba(0, 0, 0, .55);
+}
+.feature-split { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 3rem; align-items: start; }
+.feature-text > p:first-child { margin-top: 0; }
+.feature-card {
+  display: flex; flex-direction: column; gap: .15rem;
+  padding: .8rem 1rem .9rem;
+  color: var(--fg); background: var(--fc-felt);
+  border: 1px solid var(--fc-edge); border-radius: 10px;
+  box-shadow: var(--fc-shadow);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.feature-card:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--fc-shadow-hover); border-color: var(--accent); }
+.feature-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.fc-fan { position: relative; display: block; height: 3.6rem; margin: .1rem 0 .45rem; }
+.fc-card {
+  position: absolute; left: 50%; top: .3rem;
+  width: 2.05rem; height: 2.9rem; margin-left: -1.025rem;
+  padding: .1rem .22rem; border-radius: 4px;
+  background: var(--fc-face); border: 1px solid var(--fc-face-edge);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  font: 600 .78rem/1.05 var(--serif); text-align: left;
+  transform-origin: 50% 120%;
+  transition: transform .25s ease;
+}
+.fc-card i { display: block; font-style: normal; font-size: 1.05rem; line-height: 1.2; text-align: center; margin-top: .05rem; }
+.fc-black { color: var(--fc-black); }
+.fc-red { color: var(--fc-red); }
+.fc-card:nth-child(1) { transform: translateX(-1.65rem) rotate(-15deg); }
+.fc-card:nth-child(2) { transform: translateX(-.55rem) rotate(-5deg); }
+.fc-card:nth-child(3) { transform: translateX(.55rem) rotate(5deg); }
+.fc-card:nth-child(4) { transform: translateX(1.65rem) rotate(15deg); }
+.feature-card:hover .fc-card:nth-child(1) { transform: translateX(-1.95rem) rotate(-19deg); }
+.feature-card:hover .fc-card:nth-child(2) { transform: translateX(-.65rem) rotate(-6deg); }
+.feature-card:hover .fc-card:nth-child(3) { transform: translateX(.65rem) rotate(6deg); }
+.feature-card:hover .fc-card:nth-child(4) { transform: translateX(1.95rem) rotate(19deg); }
+.fc-kicker { font-family: var(--sans); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fc-title { font-size: 1.12rem; font-weight: 600; line-height: 1.25; }
+.fc-text { font-size: .92rem; line-height: 1.4; margin-top: .15rem; }
+.fc-first { font-family: var(--sans); font-size: .78rem; color: var(--muted); margin-top: .35rem; }
+.fc-cta { font-family: var(--sans); font-size: .85rem; font-weight: 600; color: var(--accent); margin-top: .5rem; }
+.fc-cta span { display: inline-block; transition: transform .2s ease; }
+.feature-card:hover .fc-cta span { transform: translateX(3px); }
+@media (max-width: 820px) {
+  .feature-split { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .feature-card { max-width: 18rem; margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card, .fc-card, .fc-cta span { transition: none; }
+  .feature-card:hover { transform: none; }
+}
+
+</style>
+  <style>
+/* bridge.css: card-table widgets. Uses the site's --fg, --muted, --accent, --rule, --serif, --sans. */
+
+:root {
+  --bt-felt: #f2e9d6;
+  --bt-felt-edge: #d9cbab;
+  --bt-felt-shadow: 0 1px 2px rgba(70, 50, 10, .07), 0 6px 18px rgba(70, 50, 10, .08);
+  --bt-face: #fffdf8;
+  --bt-face-edge: #d2c7af;
+  --bt-foot-bg: #ebe0c8;
+  --bt-ns: #a51c30;
+  --bt-ew: #9c937f;
+  --bt-spade: #1f2328;
+  --bt-heart: #c2132f;
+  --bt-diamond: #1c5cc2;
+  --bt-club: #157544;
+  --bt-tile: #ffffff;
+  --bt-tile-edge: #d6cdb9;
+  --bt-gone: #b9b2a3;
+  --bt-badge-bg: #1f2328;
+  --bt-badge-fg: #ffffff;
+  --bt-ok: #157544;
+  --bt-ok-bg: #edf6ef;
+  --bt-no: #b3261e;
+  --bt-no-bg: #fbeeec;
+}
+.bt { margin: 1.5rem 0 2rem; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bt-felt: #2d2a24; --bt-felt-edge: #4d463b;
+    --bt-felt-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 8px 22px rgba(0, 0, 0, .45);
+    --bt-face: #ebe6da; --bt-face-edge: #a59d8d;
+    --bt-foot-bg: #25221d; --bt-ns: #e0707f; --bt-ew: #8d8679;
+    --bt-spade: #e6e6e3; --bt-heart: #ff7070; --bt-diamond: #73a9ff; --bt-club: #57c98c;
+    --bt-tile: #3c3830; --bt-tile-edge: #5d574b; --bt-gone: #6a645a;
+    --bt-badge-bg: #e6e6e3; --bt-badge-fg: #15171a;
+    --bt-ok: #6fd39b; --bt-ok-bg: #1b2a21; --bt-no: #ff8a80; --bt-no-bg: #2d1c1b;
+  }
+}
+:root[data-theme="dark"] {
+  --bt-felt: #2d2a24; --bt-felt-edge: #4d463b;
+  --bt-felt-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 8px 22px rgba(0, 0, 0, .45);
+  --bt-face: #ebe6da; --bt-face-edge: #a59d8d;
+  --bt-foot-bg: #25221d; --bt-ns: #e0707f; --bt-ew: #8d8679;
+  --bt-spade: #e6e6e3; --bt-heart: #ff7070; --bt-diamond: #73a9ff; --bt-club: #57c98c;
+  --bt-tile: #3c3830; --bt-tile-edge: #5d574b; --bt-gone: #6a645a;
+  --bt-badge-bg: #e6e6e3; --bt-badge-fg: #15171a;
+  --bt-ok: #6fd39b; --bt-ok-bg: #1b2a21; --bt-no: #ff8a80; --bt-no-bg: #2d1c1b;
+}
+
+/* suit colours, also usable in running text */
+.bt-sym { font-family: var(--serif); font-size: 1.08em; }
+.bt-S { color: var(--bt-spade); }
+.bt-H { color: var(--bt-heart); }
+.bt-D { color: var(--bt-diamond); }
+.bt-C { color: var(--bt-club); }
+
+/* ---------- the table ---------- */
+.bt-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto) minmax(0, 1fr);
+  grid-template-areas:
+    ".  n  ."
+    "w  c  e"
+    ".  s  .";
+  gap: .4rem .5rem;
+  width: 100%;
+  max-width: 27rem;
+  padding: .9rem .9rem 1rem;
+  background: var(--bt-felt);
+  border: 1px solid var(--bt-felt-edge);
+  border-radius: 8px;
+  box-shadow: var(--bt-felt-shadow);
+  font-family: var(--serif);
+}
+.bt-at-n { grid-area: n; }
+.bt-at-s { grid-area: s; }
+.bt-at-w { grid-area: w; align-self: center; z-index: 1; }
+.bt-at-e { grid-area: e; align-self: center; justify-self: end; }
+.bt-center { grid-area: c; }
+.bt-table.bt-has-foot {
+  grid-template-areas:
+    ".  n  ."
+    "w  c  e"
+    ".  s  ."
+    "f  f  f";
+}
+
+/* scoreboard along the bottom of the table */
+.bt-foot {
+  grid-area: f;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  margin: .35rem -.9rem -1rem;
+  padding: .55rem .9rem .6rem;
+  background: var(--bt-foot-bg);
+  border-top: 1px solid var(--bt-felt-edge);
+  border-radius: 0 0 8px 8px;
+  font-family: var(--sans);
+}
+.bt-foot-t { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; min-width: 6.6rem; }
+.bt-foot-s { display: flex; gap: .4rem; }
+.bt-chip {
+  display: inline-flex; align-items: baseline; gap: .35rem;
+  white-space: nowrap; flex: none;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  border: 1px solid var(--bt-felt-edge);
+  background: var(--bt-face);
+  line-height: 1.3;
+}
+.bt-chip small { font-size: .62rem; letter-spacing: .08em; color: #6b665c; }
+.bt-chip b { font-family: var(--serif); font-size: 1rem; min-width: 1.15em; text-align: center; font-variant-numeric: tabular-nums; }
+.bt-chip-ns b { color: #a51c30; }
+.bt-chip-ew b { color: #5d574d; }
+
+.bt-label {
+  font-family: var(--sans);
+  font-size: .68rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .15rem;
+}
+.bt-turn .bt-label { color: var(--accent); font-weight: 600; }
+.bt-hidden .bt-label { margin-top: 2.2rem; }
+
+.bt-hand { line-height: 1.5; }
+.bt-row { display: flex; align-items: center; flex-wrap: nowrap; min-height: 1.75em; white-space: nowrap; }
+.bt-row > .bt-sym { width: 1.2em; flex: none; font-size: 1.32em; line-height: 1; }
+.bt-card {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.05em; padding: 0 .12em;
+  font: inherit; font-size: 1.08rem; color: var(--fg);
+  background: none; border: 0; margin: 0 .04em;
+  transition: color .3s, opacity .3s, transform .12s, box-shadow .12s, background-color .3s;
+}
+.bt-card.bt-played { color: var(--bt-gone); }
+button.bt-card { cursor: default; padding: 0 .12em; }
+button.bt-card:disabled { color: var(--fg); opacity: 1; }
+button.bt-card.bt-legal {
+  cursor: pointer;
+  min-width: 1.5em; height: 1.55em; margin: .1em .06em;
+  background: var(--bt-tile);
+  border: 1px solid var(--bt-tile-edge);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  animation: bt-lift .3s ease-out both;
+}
+/* In tables where cards can be clicked, every card in a hand keeps the same box,
+   so nothing moves when cards become playable or stop being playable. */
+.bt-hand-click .bt-card {
+  box-sizing: border-box;
+  min-width: 1.5em; height: 1.55em; margin: .1em .06em; padding: 0 .12em;
+  border-width: 1px; border-style: solid; border-radius: 4px;
+}
+.bt-hand-click .bt-card:not(.bt-legal):not(.bt-mark-ok):not(.bt-mark-no) { border-color: transparent; }
+.bt-card.bt-unlift { animation: bt-unlift .3s ease-out both; }
+@keyframes bt-lift {
+  from { background-color: transparent; border-color: transparent; box-shadow: none; color: var(--fg); }
+}
+@keyframes bt-unlift {
+  from { background-color: var(--bt-tile); border-color: var(--bt-tile-edge); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+}
+button.bt-card.bt-legal.bt-S { color: var(--bt-spade); }
+button.bt-card.bt-legal.bt-H { color: var(--bt-heart); }
+button.bt-card.bt-legal.bt-D { color: var(--bt-diamond); }
+button.bt-card.bt-legal.bt-C { color: var(--bt-club); }
+button.bt-card.bt-legal:hover { transform: translateY(-2px); box-shadow: 0 3px 6px rgba(0, 0, 0, .16); }
+@media (prefers-reduced-motion: reduce) { button.bt-card.bt-legal, .bt-card.bt-unlift { animation: none; } }
+button.bt-card.bt-legal:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bt-card.bt-mark-ok { background: var(--bt-ok-bg); border-color: var(--bt-ok); color: var(--bt-ok) !important; opacity: 1; }
+.bt-card.bt-mark-no { background: var(--bt-no-bg); border-color: var(--bt-no); color: var(--bt-no) !important; opacity: 1; text-decoration: line-through; }
+.bt-void { color: var(--muted); padding-left: .15em; }
+
+/* trick in the middle: each played card is a small playing card */
+.bt-center {
+  position: relative;
+  min-height: 8.3rem;
+  align-self: center;
+}
+.bt-tile {
+  --bt-x: 0rem; --bt-y: 0rem; --bt-rot: 0deg;
+  position: absolute; left: 50%; top: 50%;
+  width: 2.5rem; height: 3.4rem;
+  margin: -1.7rem 0 0 -1.25rem;
+  background: var(--bt-face);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 45%);
+  border: 1px solid var(--bt-face-edge);
+  border-radius: 5px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .10), 0 4px 10px rgba(0, 0, 0, .20);
+  transform: translate(var(--bt-x), var(--bt-y)) rotate(var(--bt-rot));
+}
+.bt-pos-n { --bt-y: -2.35rem; --bt-rot: -2deg; }
+.bt-pos-s { --bt-y: 2.35rem; --bt-rot: 1.5deg; }
+.bt-pos-w { --bt-x: -3.1rem; --bt-rot: -4deg; }
+.bt-pos-e { --bt-x: 3.1rem; --bt-rot: 3deg; }
+.bt-ix {
+  position: absolute; top: .2rem; left: .28rem;
+  display: flex; flex-direction: column; align-items: center;
+  line-height: 1;
+}
+.bt-tile-r { font-size: 1rem; font-weight: 600; letter-spacing: -.03em; }
+.bt-ix .bt-sym { font-size: .78rem; margin-top: .08rem; }
+.bt-pip { position: absolute; right: .26rem; bottom: .22rem; font-size: 1.5rem; line-height: 1; }
+/* card faces are light in both themes, so they use dark ink */
+.bt-tile.bt-suit-S .bt-tile-r, .bt-tile .bt-S { color: #1f2328; }
+.bt-tile.bt-suit-H .bt-tile-r, .bt-tile .bt-H { color: #c2132f; }
+.bt-tile.bt-suit-D .bt-tile-r, .bt-tile .bt-D { color: #1c5cc2; }
+.bt-tile.bt-suit-C .bt-tile-r, .bt-tile .bt-C { color: #157544; }
+.bt-tile.bt-won {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 4px 12px rgba(0, 0, 0, .25);
+  animation: bt-pop .3s ease-out;
+}
+.bt-tile.bt-enter { animation: bt-enter .34s cubic-bezier(.2, .75, .3, 1) both; }
+.bt-tile.bt-sweep { animation: bt-sweep .4s ease-in forwards; }
+@keyframes bt-enter {
+  from { opacity: 0; transform: translate(calc(var(--bt-x) * 2), calc(var(--bt-y) * 2)) rotate(var(--bt-rot)); }
+  to   { opacity: 1; transform: translate(var(--bt-x), var(--bt-y)) rotate(var(--bt-rot)); }
+}
+@keyframes bt-sweep {
+  from { opacity: 1; transform: translate(var(--bt-x), var(--bt-y)) rotate(var(--bt-rot)); }
+  to   { opacity: 0; transform: translate(calc(var(--bt-x) + var(--bt-dx)), calc(var(--bt-y) + var(--bt-dy))) rotate(var(--bt-rot)) scale(.9); }
+}
+@keyframes bt-pop {
+  50% { transform: translate(var(--bt-x), var(--bt-y)) rotate(var(--bt-rot)) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-tile.bt-enter, .bt-tile.bt-won { animation: none; }
+  .bt-tile.bt-sweep { animation: none; opacity: 0; }
+}
+
+/* small endings drawn upright, like a card */
+.bt-table.bt-portrait {
+  max-width: 22.5rem;
+  min-height: 23rem;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, auto) minmax(0, 1fr);
+  align-content: space-between;
+  padding: 1.1rem 1rem;
+}
+.bt-portrait .bt-center { min-height: 6rem; }
+
+/* contract badge */
+.bt-badge {
+  position: absolute; top: .7rem; right: .7rem;
+  display: flex; flex-direction: column; align-items: center;
+  padding: .25rem .5rem .3rem;
+  background: var(--bt-badge-bg); color: var(--bt-badge-fg);
+  border-radius: 3px;
+  line-height: 1.05;
+}
+.bt-badge-c { font-size: 1.25rem; }
+.bt-badge-c .bt-sym { color: inherit; }
+.bt-badge-d { font-family: var(--sans); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* score / status lines */
+.bt-score {
+  display: flex; justify-content: space-between; gap: 1rem;
+  max-width: 27rem;
+  margin-top: .45rem;
+  font-family: var(--sans); font-size: .78rem; letter-spacing: .04em;
+  color: var(--muted);
+}
+.bt-score-t { text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- layouts ---------- */
+.bt-split { display: flex; flex-wrap: wrap; gap: 1.25rem 2.25rem; align-items: flex-start; }
+.bt-main { flex: 0 1 27rem; min-width: 0; }
+.bt-side { flex: 1 1 18rem; min-width: 0; max-width: 34rem; }
+
+/* record of the play on the left, board in the middle, text on the right */
+.bt-3col {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 27rem) minmax(0, 1fr);
+  grid-template-areas: "rec main side";
+  gap: 1.25rem 1.6rem;
+  align-items: start;
+}
+.bt-3col.bt-norec { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); grid-template-areas: "main side"; gap: 1.25rem 2.25rem; }
+.bt-3col > .bt-rec-col { grid-area: rec; min-width: 0; }
+.bt-3col > .bt-main { grid-area: main; }
+.bt-3col > .bt-side { grid-area: side; max-width: none; }
+.bt-rec-col .bt-record { margin-top: 0; }
+@media (max-width: 1020px) {
+  .bt-3col { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); grid-template-areas: "main side" "rec side"; gap: 1.25rem 2rem; }
+}
+@media (max-width: 760px) {
+  .bt-3col, .bt-3col.bt-norec { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "side" "rec"; }
+}
+.bt-replay:focus { outline: none; }
+.bt-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.bt-stepper {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  max-width: 27rem; margin-top: .6rem;
+}
+.bt-step-info { flex: 1; display: flex; justify-content: center; }
+.bt-step-k { font-family: var(--sans); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.bt-btn {
+  font-family: var(--sans); font-size: .85rem;
+  padding: .4rem .8rem;
+  color: var(--fg); background: transparent;
+  border: 1px solid var(--rule); border-radius: 4px;
+  cursor: pointer;
+}
+.bt-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.bt-btn:disabled { opacity: .4; cursor: default; }
+.bt-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.bt-note-k { font-family: var(--sans); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bt-note { border-left: 3px solid var(--accent); padding: .1rem 0 .1rem .9rem; margin-top: .4rem; }
+.bt-note p { margin: .3rem 0 .6rem; }
+
+/* questions */
+.bt-q { margin: 1.25rem 0 2rem; }
+.bt-q-n { font-family: var(--sans); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bt-q-text { font-weight: 600; margin: .3rem 0 .6rem; }
+.bt-q-intro { margin: .3rem 0 .6rem; }
+.bt-q .bt-holder { margin: .6rem 0 .4rem; }
+.bt-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bt-opt {
+  font: inherit; font-size: 1rem;
+  min-width: 3rem; padding: .35rem .9rem;
+  color: var(--fg); background: var(--bt-tile);
+  border: 1px solid var(--bt-tile-edge); border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+  cursor: pointer;
+}
+.bt-opt:hover:not(:disabled) { border-color: var(--accent); }
+.bt-opt:disabled { cursor: default; }
+.bt-opt.bt-picked-ok { background: var(--bt-ok-bg); border-color: var(--bt-ok); color: var(--bt-ok); }
+.bt-opt.bt-picked-no { background: var(--bt-no-bg); border-color: var(--bt-no); color: var(--bt-no); }
+.bt-feedback:empty { display: none; }
+.bt-fb { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.bt-fb.bt-open { grid-template-rows: 1fr; }
+.bt-fb-clip { overflow: hidden; min-height: 0; }
+.bt-fb .bt-feedback { margin-top: .7rem; }
+.bt-feedback, .bt-result:not(:empty), .bt-hint:not(:empty) {
+  margin-top: .7rem; padding: .55rem .85rem;
+  border-radius: 4px; border: 1px solid var(--rule);
+}
+.bt-feedback p, .bt-result p, .bt-hint p { margin: .2rem 0; }
+.bt-ok { background: var(--bt-ok-bg); border-color: var(--bt-ok) !important; }
+.bt-ok strong:first-child { color: var(--bt-ok); }
+.bt-no { background: var(--bt-no-bg); border-color: var(--bt-no) !important; }
+.bt-no strong:first-child { color: var(--bt-no); }
+
+/* play-it-out: status panel, buttons and play record on the right */
+.bt-panel {
+  padding: .7rem .9rem;
+  border: 1px solid var(--rule); border-left: 3px solid var(--rule);
+  border-radius: 4px;
+  transition: border-color .3s;
+}
+.bt-panel.bt-yours { border-left-color: var(--accent); }
+.bt-status { font-family: var(--sans); font-size: .9rem; color: var(--muted); min-height: 1.35em; transition: color .3s; }
+.bt-yours .bt-status { color: var(--accent); font-weight: 600; }
+.bt-tally { margin-top: .35rem; }
+.bt-tally p { margin: 0 0 .2rem; }
+.bt-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+/* record of the play */
+.bt-record { margin-top: 1.1rem; }
+.bt-record-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .35rem; }
+.bt-record-h { font-family: var(--sans); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bt-record-off { margin: .2rem 0; font-size: .92rem; color: var(--muted); font-style: italic; }
+.bt-switch { position: relative; display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-family: var(--sans); font-size: .78rem; color: var(--muted); user-select: none; }
+.bt-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bt-switch-ui {
+  position: relative; width: 2rem; height: 1.1rem; flex: none;
+  border-radius: 999px; background: var(--rule);
+  transition: background-color .2s;
+}
+.bt-switch-ui::after {
+  content: ""; position: absolute; top: .15rem; left: .15rem;
+  width: .8rem; height: .8rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.bt-switch input:checked + .bt-switch-ui { background: var(--accent); }
+.bt-switch input:checked + .bt-switch-ui::after { transform: translateX(.9rem); }
+.bt-switch input:focus-visible + .bt-switch-ui { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bt-record table { border-collapse: collapse; font-size: .88rem; }
+.bt-record th { font-family: var(--sans); font-size: .66rem; font-weight: 500; color: var(--muted); text-align: left; padding: 0 .5rem .2rem 0; }
+.bt-record td { padding: .1rem .5rem .1rem 0; border-top: 1px solid var(--rule); white-space: nowrap; }
+.bt-rec-n { color: var(--muted); font-family: var(--sans); font-size: .78rem; text-align: right; }
+.bt-rec-seat { font-family: var(--sans); font-size: .8rem; color: var(--muted); }
+.bt-rec-card { display: inline-block; min-width: 2.2em; }
+.bt-rec-card .bt-sym { margin-right: .08em; }
+.bt-rec-win { font-weight: 700; }
+.bt-rec-now td, .bt-rec-last td { background: color-mix(in srgb, var(--bt-felt) 60%, transparent); }
+.bt-muted { color: var(--muted); font-size: .9rem; }
+.bt-sol-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.bt-3col[hidden] { display: none; }
+.bt-sol-h { margin: 0; font-size: 1.05rem; }
+.bt-hint:not(:empty) { position: relative; padding-right: 2.4rem; }
+.bt-hint .bt-close { position: absolute; top: .35rem; right: .35rem; }
+.bt-close {
+  width: 1.9rem; height: 1.9rem; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 400 1.25rem/1 var(--sans); color: var(--muted);
+  background: transparent; border: 1px solid var(--rule); border-radius: 50%;
+  cursor: pointer;
+}
+.bt-close:hover { color: var(--accent); border-color: var(--accent); }
+.bt-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bt-solution .bt { margin-top: 0; }
+
+.bt-caption { font-size: .95rem; color: var(--muted); max-width: 27rem; margin-top: .5rem; }
+.bt-error { color: var(--bt-no); font-family: var(--sans); font-size: .9rem; }
+
+/* narrow screens */
+@media (max-width: 480px) {
+  .bt-table {
+    grid-template-columns: minmax(0, 1fr) minmax(6.2rem, auto) minmax(0, 1fr);
+    padding: .7rem .5rem .8rem;
+    gap: .3rem .25rem;
+  }
+  .bt-card { font-size: .98rem; min-width: .8em; padding: 0 .04em; margin: 0; }
+  button.bt-card.bt-legal, .bt-hand-click .bt-card { min-width: 1.35em; margin: .1em .04em; }
+  .bt-record table { font-size: .9rem; }
+  .bt-foot { margin: .3rem -.5rem -.8rem; padding: .5rem .5rem .55rem; gap: .4rem; }
+  .bt-foot-t { min-width: 0; font-size: .64rem; }
+  .bt-chip { padding: .1rem .38rem; }
+  .bt-row > .bt-sym { width: 1.05em; font-size: 1.2em; }
+  .bt-center { min-height: 6.2rem; }
+  .bt-tile { width: 1.95rem; height: 2.65rem; margin: -1.325rem 0 0 -.975rem; border-radius: 4px; }
+  .bt-pos-n { --bt-y: -1.75rem; }
+  .bt-pos-s { --bt-y: 1.75rem; }
+  .bt-pos-w { --bt-x: -2.05rem; }
+  .bt-pos-e { --bt-x: 2.05rem; }
+  .bt-ix { top: .14rem; left: .18rem; }
+  .bt-tile-r { font-size: .82rem; }
+  .bt-ix .bt-sym { font-size: .64rem; }
+  .bt-pip { font-size: 1.15rem; right: .18rem; bottom: .14rem; }
+  .bt-badge { top: .5rem; right: .5rem; }
+}
+
+/* ---------- lesson pages ---------- */
+.lesson .crumb { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: 2.2rem 0 .3rem; }
+.lesson .lede { font-size: 1.15rem; color: var(--muted); margin: .3rem 0 .9rem; max-width: 44rem; }
+.lesson .note { margin-top: 0; max-width: 44rem; }
+.lesson section > p, .lesson section > ul, .lesson section > ol { max-width: 44rem; }
+.lesson section li { margin-bottom: .35rem; }
+.lesson h3 { margin-top: 2rem; }
+
+/* text with a figure beside it */
+.lesson-split {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) 22.5rem;
+  grid-template-areas: "a fig" "b fig";
+  grid-template-rows: auto 1fr;
+  column-gap: 2.75rem;
+  align-items: start;
+}
+.lesson-split .ls-a { grid-area: a; }
+.lesson-split .ls-b { grid-area: b; }
+.lesson-split .ls-fig { grid-area: fig; }
+.lesson-split .ls-fig .bt { margin-top: .4rem; }
+@media (max-width: 820px) {
+  .lesson-split { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a" "fig" "b"; grid-template-rows: auto; }
+  .lesson-split .ls-fig .bt-table { margin: 0 auto; }
+}
+
+/* one board, the hand told in stages */
+.bt-story .bt-q { margin: .2rem 0 1.4rem; }
+.bt-story .bt-stage > .bt-q-intro:first-child { margin-top: 0; }
+.bt-continue { margin-top: .3rem; font-weight: 600; }
+.bt-appear { animation: bt-fade .35s ease-out both; }
+@keyframes bt-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bt-appear { animation: none; } .bt-fb { transition: none; } }
+
+/* replay with a choice: "what does East do?" */
+.bt-choice { margin-top: .9rem; padding: .65rem .85rem .8rem; border: 1px solid var(--rule); border-radius: 4px; background: color-mix(in srgb, var(--bt-felt) 45%, transparent); }
+.bt-note .bt-choice-q { margin: 0 0 .55rem; font-weight: 600; }
+.bt-opt.bt-chosen { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.bt-lines { margin-top: .9rem; padding-top: .55rem; border-top: 1px dashed var(--rule); }
+.bt-note .bt-lines p { margin: 0 0 .3rem; }
+.bt-linkbtn {
+  font: inherit; font-size: .95rem; padding: 0; color: var(--accent);
+  background: none; border: 0; cursor: pointer; text-align: left;
+}
+.bt-linkbtn:hover { text-decoration: underline; }
+.bt-linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* hints shown one at a time */
+.bt-hint p + p { margin-top: .55rem; padding-top: .5rem; border-top: 1px solid var(--rule); }
+.bt-hint .bt-more { margin-top: .6rem; font-size: .8rem; padding: .3rem .7rem; }
+
+/* bridge lessons index */
+.lesson-list { list-style: none; padding: 0; margin: .6rem 0 0; max-width: 44rem; }
+.lesson .lesson-list li { margin: 0; padding: .9rem 0; border-top: 1px solid var(--rule); }
+.lesson .lesson-list li:last-child { border-bottom: 1px solid var(--rule); }
+.lesson-title { font-size: 1.15rem; font-weight: 600; }
+.lesson-list p { margin: .25rem 0 0; }
+.lesson-list .lesson-meta { font-family: var(--sans); font-size: .8rem; color: var(--muted); }
+
+/* "I am an intermediate player…" note under the introduction */
+.lesson .disclaimer {
+  max-width: 44rem; margin: .4rem 0 1rem; padding: .1rem 0 .1rem .8rem;
+  border-left: 3px solid var(--rule);
+  font-size: .92rem; color: var(--muted);
+}
+
+/* credit line at the end of each bridge page */
+.lesson .credit { max-width: 44rem; margin: 2.5rem 0 0; font-size: .88rem; color: var(--muted); }
+
+/* tables of layouts (surrounding play) */
+.lesson .table-scroll { max-width: 100%; overflow-x: auto; margin: .8rem 0 1rem; }
+.lesson table.layouts { border-collapse: collapse; font-size: .92rem; min-width: 36rem; }
+.lesson table.layouts th { font-family: var(--sans); font-size: .72rem; font-weight: 500; color: var(--muted); text-align: left; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--rule); }
+.lesson table.layouts td { padding: .35rem .8rem .35rem 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.lesson h3 + p, .lesson h3 + .table-scroll { margin-top: .4rem; }
+
+/* "Show the counts" toggles */
+.lesson details.more { max-width: 100%; margin: .2rem 0 1rem; }
+.lesson details.more > summary {
+  cursor: pointer; width: fit-content;
+  font-family: var(--sans); font-size: .85rem; color: var(--accent);
+}
+.lesson details.more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson details.more[open] > summary { margin-bottom: .4rem; }
+.bt-result .bt-reveal { margin-top: .55rem; }
+
+</style>
+  <script>
+    try { var t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <nav>
+      <a href="https://anirban7733.github.io/index.html">Home</a>
+      <a href="https://anirban7733.github.io/research.html">Research</a>
+      <a href="https://anirban7733.github.io/cv.html">CV</a>
+      <a href="https://anirban7733.github.io/interests.html" class="current">Other interests</a>
+      <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+
+  <p class="crumb"><a href="https://anirban7733.github.io/bridge/">Bridge practice</a> &middot; Defence</p>
+  <h1>Surrounding play</h1>
+  <p class="lede">Which card to lead when two of your cards sit on either side of one of dummy's.</p>
+  <p class="note">Throughout, you are East and dummy is North, on your right. When you lead, your card goes through declarer (South), and dummy plays last to the trick.</p>
+  <p class="disclaimer">I am an intermediate player, and this lesson is my own understanding of the technique. If you
+    spot a mistake, please <a href="mailto:an3145@columbia.edu?subject=Bridge%20practice%3A%20surrounding%20play">email me</a>.</p>
+
+  <!-- ============ WHAT IT IS ============ -->
+  <section id="what">
+    <h2>What it is</h2>
+    <div class="lesson-split">
+      <div class="ls-a">
+        <p>A surrounding play (also called a surround play) is a lead by a defender who holds the card just above one
+          of dummy's cards and the card just below it, together with a higher honour. Instead of a low card, the
+          defender leads the card just above dummy's card.</p>
+        <p>Suppose the diamonds lie as in the diagram, and East is on lead. Dummy has ♦10 7 3. East holds ♦A J 9 2:
+          the ♦J and the ♦9 surround dummy's ♦10.</p>
+      </div>
+
+      <div class="ls-fig">
+    <div class="bt" data-kind="diagram" data-src="d-basic"></div>
+    <script type="application/json" id="d-basic">
+    {
+      "deal": "N:..T73. ..AJ92. ..Q84. ..K65.",
+      "uneven": true,
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "badge": false,
+      "showTurn": true,
+      "hideVoids": true,
+      "portrait": true,
+      "caption": "Diamonds only. East is on lead, and dummy plays last to the trick."
+    }
+    </script>
+      </div>
+
+      <div class="ls-b">
+        <ul>
+          <li>If East leads a low diamond, declarer plays low and keeps a diamond trick.</li>
+          <li>If East leads the ♦J and declarer covers with the ♦Q, West wins with the ♦K and leads back through
+            dummy's ♦10 7 to East's ♦A 9. If declarer plays low, the ♦J wins; East continues with a low diamond to
+            West's ♦K, and West leads through dummy again. Either way the defence takes all four diamond tricks.</li>
+        </ul>
+        <p>An easy way to find the card: imagine that dummy's ♦10 is in your hand. You would then hold ♦A J 10 9 2,
+          and from the sequence ♦J 10 9 you would lead the top card, the ♦J.</p>
+        <p><strong>The main idea</strong> is that the defenders' cards surround dummy's card, yours and partner's
+          together. You need the card just above dummy's card, which you lead, and a higher honour; the card just below
+          can be in partner's hand. With ♦K J 8 against dummy's ♦10 6 5, if partner holds the ♦9, your ♦8 and his ♦9
+          are both below dummy's ♦10, and the ♦J still works. You cannot see partner's ♦9, so the lead is then a bet:
+          in the counts below it gained when partner had the ♦9 and declarer the ♦Q, and it cost a trick only when
+          declarer had ♦Q 9.</p>
+        <p>When the play works, it gains the defence one trick in the suit. In none of the layouts counted below did it
+          gain more than one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHEN IT IS USED ============ -->
+  <section id="when">
+    <h2>When it is used</h2>
+    <p>Look for a surrounding play when all of these hold:</p>
+    <ol>
+      <li><strong>You are on lead and dummy plays last.</strong> Dummy is on your right, so your card goes through
+        declarer's hand first.</li>
+      <li><strong>You hold the card just above one of dummy's cards, and the card just below it is yours or
+        partner's,</strong> such as the ♦J and ♦9 around dummy's ♦10. If the card below may be partner's, the lead is
+        a bet on it.</li>
+      <li><strong>You also hold a higher honour,</strong> such as the ♦A or ♦K above your ♦J.</li>
+      <li><strong>The defence can lead the suit again.</strong> After the first round, you or partner must be able to
+        lead the suit through dummy once more. In a real hand that can depend on entries: in Example 2 and
+        Exercises 2 and 3 below, partner's side aces are what let him do it.</li>
+    </ol>
+    <p>The same idea works with other cards. With dummy's ♦9 you lead the ♦10 from ♦K 10 8 or ♦Q 10 8; with
+      dummy's ♦8 you lead the ♦9 from ♦Q 9 7; with dummy's ♦J you lead the ♦Q from ♦A Q 10.</p>
+    <p>A related lead, which some writers call a <em>power shift</em>, is the second card from three honours around
+      dummy's honour: the ♦Q from ♦K Q 10 when dummy has ♦J x x, or the ♦K from ♦A K J when dummy has ♦Q x x.
+      Double dummy it takes the same number of tricks as leading your top card. Its point is to tell partner that
+      you hold the honours on both sides of dummy's.</p>
+  </section>
+
+  <!-- ============ RECOGNISING IT ============ -->
+  <section id="recognise">
+    <h2>How to recognise it</h2>
+    <p>Before you lead a suit through declarer toward dummy:</p>
+    <ol class="checklist">
+      <li><strong>Dummy's middle card.</strong> Is there a card in dummy, often the 10, 9 or 8, with one of your
+        cards just above it and another just below it?</li>
+      <li><strong>Your higher honour.</strong> Do you also hold an honour above that?</li>
+      <li><strong>Imagine dummy's card in your hand,</strong> and lead the top card of the sequence it completes.</li>
+      <li><strong>Is the card below partner's?</strong> If you do not hold the card just below dummy's, the lead bets
+        that partner has it. Against dummy's ♦10 6 5, leading the ♦J rather than a low card gained in 25 layouts and
+        cost in 1 from ♦K J 8; it gained in 6 and cost in 2 from ♦K J 8 2. From ♦K J 4 3 it gained and cost
+        equally often (4 and 4), and from ♦J 8 2, with no higher honour, it never gained.</li>
+    </ol>
+    <h3>What you hope partner holds</h3>
+    <p>You can see only dummy and your own hand, so the lead is a bet on where the other honours are. In the counts
+      below, the surrounding card gains only when declarer holds the card just above the one you lead, the card you
+      are trying to trap: the ♦Q when you lead the ♦J from ♦K J 9, the ♦J when you lead the ♦10 from ♦K 10 8. In
+      most of the holdings partner must also hold an honour above that card, such as the ♦K when you lead the ♦J from
+      ♦A J 9 2, or the ♦Q when you lead the ♦10 from ♦K 10 8. The table below gives the details for each holding.</p>
+  </section>
+
+  <!-- ============ ALL THE LAYOUTS ============ -->
+  <section id="layouts">
+    <h2>All the layouts</h2>
+    <p>For each holding below, a computer played the suit double dummy for every way the cards you cannot see could
+      lie between declarer and partner, each holding at least two. It assumed that whichever side wins a trick can
+      lead the suit again from either of its hands, so entries never matter. Where the surrounding card gains, it
+      gains one trick; where it costs, it costs one.</p>
+    <div class="table-scroll">
+      <table class="layouts">
+        <thead><tr><th>Dummy</th><th>You</th><th>Lead</th><th>It gains only when</th><th>It costs when</th></tr></thead>
+        <tbody>
+          <tr><td>♦10 6 5</td><td>♦K J 9</td><td>♦J</td><td>declarer has the ♦Q</td><td>never</td></tr>
+          <tr><td>♦10 7 3</td><td>♦A J 9 2</td><td>♦J</td><td>partner has the ♦K and declarer the ♦Q</td><td>declarer has ♦K Q doubleton</td></tr>
+          <tr><td>♦A 9 5</td><td>♦K 10 8</td><td>♦10</td><td>partner has the ♦Q and declarer the ♦J</td><td>never</td></tr>
+          <tr><td>♦9 3 2</td><td>♦Q 10 8</td><td>♦10</td><td>declarer has the ♦J, partner the ♦A or ♦K</td><td>never</td></tr>
+          <tr><td>♦9 3 2</td><td>♦K 10 8</td><td>♦10</td><td>partner has the ♦Q and declarer ♦A J</td><td>partner has the ♦A and declarer ♦Q J doubleton</td></tr>
+          <tr><td>♦K 8 2</td><td>♦Q 9 7</td><td>♦9</td><td>partner has the ♦J and declarer ♦A 10</td><td>never</td></tr>
+          <tr><td>♦J 3 2</td><td>♦A Q 10 4</td><td>♦Q</td><td>declarer has the ♦K</td><td>never</td></tr>
+          <tr><td>♦10 6 5</td><td>♦K J 8</td><td>♦J</td><td>partner has the ♦9 and declarer the ♦Q</td><td>declarer has ♦Q 9</td></tr>
+          <tr><td>♦10 6 5</td><td>♦K J 4 3</td><td>♦J</td><td>partner has the ♦9</td><td>about as often as it gains</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>"Gains" and "costs" compare the surrounding card with leading a low card; the counts below also compare it with
+      your top card. Even with the right honours in place it does not gain in every layout, because the lengths
+      matter too.</p>
+    <details class="more">
+      <summary>Show the counts</summary>
+      <p>The number of layouts, and how often the surrounding card takes more or fewer diamond tricks than your lowest
+        card and than your top card.</p>
+      <div class="table-scroll">
+        <table class="layouts">
+          <thead><tr><th>Dummy</th><th>You</th><th>Lead</th><th>Layouts</th><th>Against your lowest card</th><th>Against your top card</th></tr></thead>
+          <tbody>
+          <tr><td>♦10 6 5</td><td>♦K J 9</td><td>♦J</td><td>112</td><td>♦9: better in 50, never worse</td><td>♦K: better in 5, never worse</td></tr>
+          <tr><td>♦10 7 3</td><td>♦A J 9 2</td><td>♦J</td><td>50</td><td>♦2: better in 6, worse in 1</td><td>♦A: never better, worse in 1</td></tr>
+          <tr><td>♦10 6 5</td><td>♦K J 8</td><td>♦J</td><td>112</td><td>♦8: better in 25, worse in 1</td><td>♦K: better in 1, worse in 1</td></tr>
+          <tr><td>♦10 6 5</td><td>♦K J 4 3</td><td>♦J</td><td>50</td><td>♦3: better in 4, worse in 4</td><td>♦K: never better, worse in 2</td></tr>
+          <tr><td>♦A 9 5</td><td>♦K 10 8</td><td>♦10</td><td>112</td><td>♦8: better in 25, never worse</td><td>♦K: better in 50, never worse</td></tr>
+          <tr><td>♦9 3 2</td><td>♦Q 10 8</td><td>♦10</td><td>112</td><td>♦8: better in 28, never worse</td><td>♦Q: better in 15, never worse</td></tr>
+          <tr><td>♦9 3 2</td><td>♦K 10 8</td><td>♦10</td><td>112</td><td>♦8: better in 14, worse in 1</td><td>♦K: better in 16, worse in 1</td></tr>
+          <tr><td>♦9 4 2</td><td>♦Q 10 8 3</td><td>♦10</td><td>50</td><td>♦3: better in 6, never worse</td><td>♦Q: better in 3, never worse</td></tr>
+          <tr><td>♦K 8 2</td><td>♦Q 9 7</td><td>♦9</td><td>112</td><td>♦7: better in 14, never worse</td><td>♦Q: better in 30, never worse</td></tr>
+          <tr><td>♦J 3 2</td><td>♦A Q 10 4</td><td>♦Q</td><td>50</td><td>♦4: better in 10, never worse</td><td>♦A: the same in every layout</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ AS DECLARER ============ -->
+  <section id="declarer">
+    <h2>As declarer</h2>
+    <p>The counts here use dummy's ♦10 7 3 opposite your ♦Q 8 4, with East leading the ♦J. The ♦10 led into
+      ♦A J 7 (dummy ♦9 3 2) and the ♦9 led into ♦A 10 6 (dummy ♦K 8 2) gave the same picture.</p>
+    <ul>
+      <li><strong>Reading the lead.</strong> With dummy's ♦10 in view, East's ♦J cannot come from J-10. It comes from
+        J-9 with a higher honour (a surrounding lead), from a short holding such as a singleton or a doubleton, or
+        from ♦A J x or ♦K J x without the ♦9.</li>
+      <li><strong>Cover it.</strong> Against a real surrounding lead (♦A J 9 x or ♦K J 9 x, with partner holding the
+        other top honour), covering with your ♦Q and playing low come to the same thing: you cannot stop it. In every
+        other layout where the choice mattered, covering was better (46 layouts): the ♦J from a short holding, from
+        ♦A J x or ♦K J x without the ♦9, or from ♦A K J 9 x. Playing low was better in only 2 layouts, both with East
+        holding six diamonds.</li>
+      <li><strong>East is the danger.</strong> Only the defender who plays after dummy can make the play. Letting West
+        lead the suit instead helped you in some layouts. Starting the suit yourself never helped.</li>
+    </ul>
+    <details class="more">
+      <summary>Show the counts for who leads the suit</summary>
+      <p>Over every way the defenders' cards could lie, each defender holding at least two. "East on lead" means East
+        leads his best card, whether or not it is a surrounding one.</p>
+      <div class="table-scroll">
+        <table class="layouts">
+          <thead><tr><th>Dummy</th><th>You (declarer)</th><th>Layouts</th><th>West on lead is better for you</th><th>Leading it yourself is better than East leading it</th></tr></thead>
+          <tbody>
+          <tr><td>♦10 6 5</td><td>♦Q 8 7</td><td>112</td><td>8</td><td>0</td></tr>
+          <tr><td>♦10 7 3</td><td>♦Q 8 4</td><td>112</td><td>8</td><td>0</td></tr>
+          <tr><td>♦A 9 5</td><td>♦J 7 4</td><td>112</td><td>8</td><td>0</td></tr>
+          <tr><td>♦K 8 2</td><td>♦A 10 4 3</td><td>50</td><td>9</td><td>0</td></tr>
+          <tr><td>♦9 3 2</td><td>♦A J 4</td><td>112</td><td>44</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ EXAMPLES ============ -->
+  <section id="example">
+    <h2>Examples</h2>
+
+    <h3>Example 1: the ♦J through declarer's ♦Q</h3>
+    <p><strong>3NT by South.</strong> The hand starts after six tricks. Choose East's lead, and then declarer's
+      reply, to see each line; go back with ‹ Prev to try another.</p>
+    <div class="bt" data-kind="replay" data-src="d-example"></div>
+    <script type="application/json" id="d-example">
+    {
+      "deal": "N:AK.A.T73.A 5.5.AJ92.5 QJ.KQ.Q84. 3.4.K65.43",
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "offset": {
+        "tricks": 6,
+        "ns": 5,
+        "ew": 1
+      },
+      "play": [],
+      "steps": [
+        0
+      ],
+      "notes": [
+        "**3NT by South.** We join the hand after six tricks: declarer has won five, the defence one, and East has just won a trick. The defence needs four more tricks, and only diamonds can provide them.\n\nDummy has ♦10 7 3 and East has ♦A J 9 2: the ♦J and the ♦9 surround dummy's ♦10."
+      ],
+      "branch": {
+        "prompt": "Which diamond does East lead?",
+        "options": [
+          {
+            "label": "The ♦J",
+            "summary": "East leads the ♦J",
+            "play": [
+              "DJ"
+            ],
+            "notes": [
+              "East leads the ♦J, the card just above dummy's ♦10."
+            ],
+            "branch": {
+              "prompt": "What does declarer play?",
+              "options": [
+                {
+                  "label": "He covers with the ♦Q",
+                  "summary": "declarer covers with the ♦Q",
+                  "play": [
+                    "DQ DK D3",
+                    "D5 D7 D9 D4",
+                    "DA D8 D6 DT",
+                    "D2 SJ C3 SK"
+                  ],
+                  "steps": [
+                    3,
+                    7,
+                    11,
+                    15
+                  ],
+                  "notes": [
+                    "Trick 7: declarer covers with the ♦Q and West wins with the ♦K. West can now lead a diamond through dummy's ♦10 7.",
+                    "Trick 8: West returns the ♦5. Dummy plays low and East's ♦9 wins.",
+                    "Trick 9: East cashes the ♦A, and dummy's ♦10 falls.",
+                    "Trick 10: East's ♦2 is the defence's fourth diamond trick: 3NT is down one."
+                  ]
+                },
+                {
+                  "label": "He plays low",
+                  "summary": "declarer plays low",
+                  "play": [
+                    "D4 D5 D3",
+                    "D2 D8 DK D7",
+                    "D6 DT DA DQ",
+                    "D9 SJ C3 SK"
+                  ],
+                  "steps": [
+                    3,
+                    7,
+                    11,
+                    15
+                  ],
+                  "notes": [
+                    "Trick 7: declarer plays low, West plays low, and the ♦J wins.",
+                    "Trick 8: East continues with the ♦2 to West's ♦K.",
+                    "Trick 9: West leads the ♦6 back through dummy. Dummy's ♦10 goes, East wins with the ♦A, and declarer's ♦Q falls.",
+                    "Trick 10: East's ♦9 is the fourth diamond trick: 3NT is down one. Whether or not declarer covers, he cannot stop the defence once East has led the ♦J."
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "label": "A low diamond (the ♦2)",
+            "summary": "East leads a low diamond",
+            "play": [
+              "D2 D4 DK D3",
+              "D5 D7 DA D8",
+              "C5 SJ C3 CA SA S5 SQ S3 HA H5 HQ H4 SK D9 HK D6"
+            ],
+            "steps": [
+              4,
+              8,
+              24
+            ],
+            "notes": [
+              "Trick 7: declarer plays low and West wins with the ♦K.",
+              "Trick 8: West returns a diamond and East wins with the ♦A. Now declarer's ♦Q and dummy's ♦10 still stop the suit: if East leads the ♦J, the ♦Q wins.",
+              "East switches, and declarer takes the next four tricks with his top cards: 3NT made. The defence made only two diamond tricks."
+            ]
+          },
+          {
+            "label": "The ♦A first",
+            "summary": "East cashes the ♦A first",
+            "play": [
+              "DA D4 D5 D3",
+              "H5 HQ H4 HA SA S5 SJ S3 CA C5 D8 C3 SK D2 SQ C4"
+            ],
+            "steps": [
+              4,
+              20
+            ],
+            "notes": [
+              "Trick 7: East cashes the ♦A. Declarer and dummy play low.",
+              "Now the ♦J would not work: declarer would cover it with the ♦Q, West would win the ♦K, and dummy's ♦10 would stop the suit. East exits, and declarer takes four tricks with his top cards: 3NT made."
+            ]
+          }
+        ]
+      }
+    }
+    </script>
+
+    <h3>Example 2: dummy's ♦9</h3>
+    <p><strong>3NT by South.</strong> The hand starts after five tricks. Here West's ♥A matters: it is the defence's
+      third trick.</p>
+    <div class="bt" data-kind="replay" data-src="d-example2"></div>
+    <script type="application/json" id="d-example2">
+    {
+      "deal": "N:AK.K.932.AK 32.32.QT8.2 QJ.QJ.AJ7.Q 4.A4.K654.3",
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "offset": {
+        "tricks": 5,
+        "ns": 3,
+        "ew": 2
+      },
+      "play": [],
+      "steps": [
+        0
+      ],
+      "notes": [
+        "**3NT by South.** We join the hand after five tricks: declarer has won three, the defence two, and East is on lead. West still has the ♥A, so the defence needs two diamond tricks to go with it.\n\nDummy has ♦9 3 2 and East has ♦Q 10 8: the ♦10 and the ♦8 surround dummy's ♦9."
+      ],
+      "branch": {
+        "prompt": "Which diamond does East lead?",
+        "options": [
+          {
+            "label": "The ♦10",
+            "summary": "East leads the ♦10",
+            "play": [
+              "DT"
+            ],
+            "notes": [
+              "East leads the ♦10, the card just above dummy's ♦9."
+            ],
+            "branch": {
+              "prompt": "What does declarer play?",
+              "options": [
+                {
+                  "label": "He covers with the ♦J",
+                  "summary": "declarer covers with the ♦J",
+                  "play": [
+                    "DJ DK D2",
+                    "D4 D3 D8 DA",
+                    "SJ S4 SK S2 CA C2 CQ C3 SA S3 SQ D5 CK H2 D7 H4 D9 DQ HJ D6 H3 HQ HA HK"
+                  ],
+                  "steps": [
+                    3,
+                    7,
+                    31
+                  ],
+                  "notes": [
+                    "Trick 6: declarer covers with the ♦J and West wins with the ♦K.",
+                    "Trick 7: West returns the ♦4 through dummy. East plays the ♦8, so declarer has to win with the ♦A.",
+                    "Now East's ♦Q is higher than dummy's ♦9. Declarer cashes his black winners, but the defence still makes the ♦Q and West's ♥A: three tricks, 3NT down one."
+                  ]
+                },
+                {
+                  "label": "He plays low",
+                  "summary": "declarer plays low",
+                  "play": [
+                    "D7 D4 D2",
+                    "D8 DJ DK D3",
+                    "HA HK H2 HJ"
+                  ],
+                  "steps": [
+                    3,
+                    7,
+                    11
+                  ],
+                  "notes": [
+                    "Trick 6: declarer plays low, West plays low, and the ♦10 wins.",
+                    "Trick 7: East continues with the ♦8. Declarer's ♦J loses to West's ♦K.",
+                    "Trick 8: West cashes the ♥A: three tricks for the defence, 3NT down one."
+                  ]
+                },
+                {
+                  "label": "He wins with the ♦A",
+                  "summary": "declarer wins with the ♦A",
+                  "play": [
+                    "DA D4 D2",
+                    "SJ S4 SK S2 CA C2 CQ C3 SA S3 SQ H4 CK H2 D7 D5 D3 D8 DJ DK HA HK H3 HJ D6 D9 DQ HQ"
+                  ],
+                  "steps": [
+                    3,
+                    31
+                  ],
+                  "notes": [
+                    "Trick 6: declarer wins with the ♦A.",
+                    "Declarer cashes his black winners. When diamonds are played again, West's ♦K and East's ♦Q both win, because East's ♦Q sits over dummy's ♦9. With the ♥A that is three tricks: 3NT down one."
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "label": "The ♦Q",
+            "summary": "East leads the ♦Q",
+            "play": [
+              "DQ DA D4 D2",
+              "SJ S4 SK S2 CA C2 CQ C3 HK H2 HJ HA DK D3 D8 D7 H4 D9 H3 HQ DJ D5 CK DT SQ D6 SA S3"
+            ],
+            "steps": [
+              4,
+              32
+            ],
+            "notes": [
+              "Trick 6: declarer wins the ♦Q with the ♦A.",
+              "Dummy's ♦9 now stops the suit. The defence makes only West's ♥A and ♦K, and declarer has his nine tricks: 3NT made."
+            ]
+          },
+          {
+            "label": "A low diamond (the ♦8)",
+            "summary": "East leads a low diamond",
+            "play": [
+              "D8 D7 DK D2",
+              "HA HK H2 HJ C3 CK C2 CQ SA S2 SJ S4 CA S3 SQ D4 SK H3 DJ H4 D3 DT DA D5 HQ D6 D9 DQ"
+            ],
+            "steps": [
+              4,
+              32
+            ],
+            "notes": [
+              "Trick 6: declarer plays low and West wins with the ♦K.",
+              "East's ♦Q 10 are now under declarer's ♦A J. The defence makes only the ♦K and the ♥A, and declarer has his nine tricks: 3NT made."
+            ]
+          }
+        ]
+      }
+    }
+    </script>
+  </section>
+
+  <!-- ============ EXERCISES ============ -->
+  <section id="exercises">
+    <h2>Exercises</h2>
+    <p>In these you play East. The computer plays declarer and partner; it sees all four hands, and declarer always
+      finds the best play.</p>
+
+    <h3>Exercise 1: dummy's ♦10</h3>
+    <p><strong>3NT by South.</strong> We join the hand after six tricks: declarer has five, the defence one, and you
+      are on lead. The defence needs four more tricks.</p>
+    <div class="bt" data-kind="play" data-src="d-ex1"></div>
+    <script type="application/json" id="d-ex1">
+    {
+      "deal": "N:AK.A.T65.A 2.2.KJ92.2 Q.KQ.Q87.K 43.3.A43.3",
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "you": "E",
+      "offset": {
+        "tricks": 6,
+        "ns": 5,
+        "ew": 1
+      },
+      "hints": [
+        "Count: the defence needs four more tricks, and only diamonds can give them.",
+        "Look at dummy's ♦10 6 5 and your ♦K J 9 2. Which two of your cards sit on either side of one of dummy's?",
+        "The ♦J and ♦9 surround dummy's ♦10. Lead the ♦J, the top of the sequence you would have if dummy's ♦10 were yours."
+      ],
+      "feedback": {
+        "DK": "After the ♦K wins, the ♦J no longer works: declarer covers it with the ♦Q, and dummy's ♦10 stops the suit.",
+        "D2": "After a low diamond, West wins with the ♦A and returns one to your ♦K, but declarer's ♦Q and dummy's ♦10 still stop the suit: the defence takes only two diamond tricks.",
+        "D9": "After the ♦9, dummy's ♦10 wins the trick, and declarer has his nine tricks at once.",
+        "S2": "Only diamonds can give the defence four tricks, and they have to be led now.",
+        "H2": "Only diamonds can give the defence four tricks, and they have to be led now.",
+        "C2": "Only diamonds can give the defence four tricks, and they have to be led now."
+      },
+      "success": "**3NT defeated.** The ♦J surrounded dummy's ♦10, and the defence took four diamond tricks.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "show": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "play": [
+          "DJ DQ DA D5",
+          "D3 D6 D9 D7",
+          "DK D8 D4 DT",
+          "D2 SQ S3 SK"
+        ],
+        "steps": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "notes": [
+          "**3NT by South.** The defence needs four diamond tricks. East's ♦J and ♦9 surround dummy's ♦10, so East leads the ♦J.",
+          "Trick 7: the ♦J. Declarer covers with the ♦Q and West wins with the ♦A. (If declarer plays low instead, the ♦J wins, and you continue with a low diamond to West's ♦A.)",
+          "Trick 8: West returns the ♦3 through dummy. Dummy plays low and your ♦9 wins.",
+          "Trick 9: you cash the ♦K, and dummy's ♦10 falls.",
+          "Trick 10: your ♦2 is the fourth diamond trick: 3NT down one."
+        ]
+      }
+    }
+    </script>
+
+    <h3>Exercise 2: dummy's ♦9</h3>
+    <p><strong>3NT by South.</strong> After five tricks declarer has won all five, and you are on lead. Partner's
+      signals have shown the ♠A and the ♥A. The defence needs five tricks.</p>
+    <div class="bt" data-kind="play" data-src="d-ex2"></div>
+    <script type="application/json" id="d-ex2">
+    {
+      "deal": "N:KQ.K.A95.AK 32.32.KT8.2 J.QJ.J74.QJ A4.A.Q632.3",
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "you": "E",
+      "offset": {
+        "tricks": 5,
+        "ns": 5,
+        "ew": 0
+      },
+      "hints": [
+        "Count: with partner's two aces the defence needs three diamond tricks.",
+        "Look at dummy's ♦A 9 5 and your ♦K 10 8. Which of dummy's cards do two of yours surround?",
+        "The ♦10 and ♦8 surround dummy's ♦9. Lead the ♦10."
+      ],
+      "feedback": {
+        "DK": "After the ♦K, dummy wins with the ♦A, and your ♦10 8 no longer surround dummy's ♦9: the defence takes only two diamond tricks.",
+        "D8": "After the ♦8, dummy's ♦9 wins the trick, and declarer has his nine tricks at once.",
+        "S2": "Only diamonds can give the defence the three tricks it needs, and they have to be led now.",
+        "S3": "Only diamonds can give the defence the three tricks it needs, and they have to be led now.",
+        "H2": "Only diamonds can give the defence the three tricks it needs, and they have to be led now.",
+        "H3": "Only diamonds can give the defence the three tricks it needs, and they have to be led now.",
+        "C2": "Only diamonds can give the defence the three tricks it needs, and they have to be led now."
+      },
+      "success": "**3NT defeated.** The ♦10 surrounded dummy's ♦9, and with partner's two aces the defence took five tricks.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "show": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "play": [
+          "DT D4 D2 DA",
+          "CA C2 CJ C3",
+          "CK S2 CQ S4",
+          "D5 D8 DJ DQ",
+          "HA HK H2 HJ",
+          "D3 D9 DK D7",
+          "S3 SJ SA SQ",
+          "D6 SK H3 HQ"
+        ],
+        "steps": [
+          0,
+          4,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32
+        ],
+        "notes": [
+          "**3NT by South.** The defence needs five tricks: West's ♠A and ♥A, and three diamond tricks. East's ♦10 and ♦8 surround dummy's ♦9, so East leads the ♦10.",
+          "Trick 6: the ♦10. Declarer wins with dummy's ♦A.",
+          "Tricks 7 and 8: declarer cashes the ♣A and ♣K.",
+          "Trick 9: dummy leads a diamond. You play the ♦8, declarer the ♦J, and West wins with the ♦Q.",
+          "Trick 10: West cashes the ♥A.",
+          "Trick 11: West leads a diamond through dummy. Dummy plays the ♦9 and your ♦K wins: the ♦10 and ♦8 have done their work.",
+          "Trick 12: you lead a spade to West's ♠A.",
+          "Trick 13: West's last diamond is the defence's fifth trick: 3NT down one."
+        ]
+      }
+    }
+    </script>
+
+    <h3>Exercise 3: dummy's ♦8</h3>
+    <p><strong>3NT by South.</strong> After five tricks declarer has three and the defence two, and you are on lead.
+      Partner's signals have shown the ♠A and the ♥A.</p>
+    <div class="bt" data-kind="play" data-src="d-ex3"></div>
+    <script type="application/json" id="d-ex3">
+    {
+      "deal": "N:KQ.K.K82.AK 32.32.Q97.2 J.QJ.AT6.QJ A4.A.J543.3",
+      "contract": "3NT",
+      "declarer": "S",
+      "leader": "E",
+      "you": "E",
+      "offset": {
+        "tricks": 5,
+        "ns": 3,
+        "ew": 2
+      },
+      "hints": [
+        "Count: with partner's two aces the defence needs one diamond trick.",
+        "Look at dummy's ♦K 8 2 and your ♦Q 9 7. Which of dummy's cards do two of yours surround?",
+        "The ♦9 and ♦7 surround dummy's ♦8. Lead the ♦9."
+      ],
+      "feedback": {
+        "DQ": "After the ♦Q, dummy's ♦K wins the trick, and the defence makes no diamond trick.",
+        "D7": "After the ♦7, dummy's ♦8 wins the trick, and the defence makes no diamond trick.",
+        "S2": "Only diamonds can give the defence its third trick, and they have to be led now.",
+        "S3": "Only diamonds can give the defence its third trick, and they have to be led now.",
+        "H2": "Only diamonds can give the defence its third trick, and they have to be led now.",
+        "H3": "Only diamonds can give the defence its third trick, and they have to be led now.",
+        "C2": "Only diamonds can give the defence its third trick, and they have to be led now."
+      },
+      "success": "**3NT defeated.** Your ♦9 surrounded dummy's ♦8, so the defence made a diamond trick, and partner's two aces did the rest.",
+      "failure": "Start again, or look at the solution.",
+      "solution": {
+        "show": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "play": [
+          "D9 D6 D3 DK",
+          "CA C2 CJ C3",
+          "CK S2 CQ D4",
+          "D2 D7 DA D5",
+          "DT DJ D8 DQ",
+          "H2 HJ HA HK",
+          "SA SQ S3 SJ"
+        ],
+        "steps": [
+          0,
+          4,
+          12,
+          16,
+          20,
+          24,
+          28
+        ],
+        "notes": [
+          "**3NT by South.** The defence needs three more tricks: West's ♠A and ♥A, and one diamond trick. East's ♦9 and ♦7 surround dummy's ♦8, so East leads the ♦9.",
+          "Trick 6: the ♦9. Declarer takes it with dummy's ♦K.",
+          "Tricks 7 and 8: declarer cashes the ♣A and ♣K.",
+          "Trick 9: dummy leads a diamond to declarer's ♦A.",
+          "Trick 10: declarer leads the ♦10. West covers with the ♦J, and your ♦Q wins: dummy's ♦K has gone, so nothing in dummy can beat it.",
+          "Trick 11: you lead a heart to West's ♥A.",
+          "Trick 12: West's ♠A is the defence's third trick: 3NT down one."
+        ]
+      }
+    }
+    </script>
+  </section>
+
+  <p class="credit">The look of the card table is inspired by the online interface of
+    <a href="https://bridgeworld.com/">The Bridge World</a>.</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Anirban Nath</p>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var root = document.documentElement;
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+});
+
+</script>
+<script>
+/* bridge.js: card-table widgets for the bridge lessons.
+   Widgets are declared in the page as
+     <div class="bt" data-kind="diagram|replay|quiz|play" data-src="ID"></div>
+     <script type="application/json" id="ID">{ ... }<\/script>
+   No dependencies. The double-dummy search at the bottom is used by
+   "play" widgets to choose the defenders' cards. */
+(function () {
+  'use strict';
+
+  var SUITS = ['S', 'H', 'D', 'C'];
+  var SYM = ['♠︎', '♥︎', '♦︎', '♣︎'];
+  var SUIT_WORD = ['spade', 'heart', 'diamond', 'club'];
+  var RANKS = '23456789TJQKA';
+  var RANK_WORD = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+                   'jack', 'queen', 'king', 'ace'];
+  var SEATS = ['N', 'E', 'S', 'W'];
+  var SEAT_NAME = ['North', 'East', 'South', 'West'];
+
+  /* ---------- cards and deals ---------- */
+
+  function rankLabel(r) { return r === 8 ? '10' : RANKS[r]; }
+  function cardStr(s, r) { return SUITS[s] + RANKS[r]; }
+  function parseCard(c) {
+    var s = SUITS.indexOf(c[0].toUpperCase());
+    var r = RANKS.indexOf(c.slice(1).toUpperCase().replace('10', 'T'));
+    if (s < 0 || r < 0) throw new Error('Bad card: ' + c);
+    return { s: s, r: r };
+  }
+  function seatIndex(x) {
+    var i = SEATS.indexOf(String(x).charAt(0).toUpperCase());
+    if (i < 0) throw new Error('Bad seat: ' + x);
+    return i;
+  }
+  function pc(x) { var n = 0; while (x) { x &= x - 1; n++; } return n; }
+  function emptyHands() { return [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]; }
+  function copyHands(h) { return h.map(function (a) { return a.slice(); }); }
+
+  // "N:AKQ.64.A543.7654 765.K875.76.JT98 ..." ; "-" marks an unknown hand
+  function parseDeal(pbn, uneven) {
+    var first = seatIndex(pbn.charAt(0));
+    var parts = pbn.slice(2).trim().split(/\s+/);
+    var hands = emptyHands(), known = [true, true, true, true];
+    parts.forEach(function (txt, i) {
+      var p = (first + i) % 4;
+      if (txt === '-') { known[p] = false; return; }
+      var suits = txt.split('.');
+      if (suits.length !== 4) throw new Error('Bad hand: ' + txt);
+      suits.forEach(function (str, s) {
+        for (var k = 0; k < str.length; k++) {
+          var r = RANKS.indexOf(str.charAt(k).toUpperCase());
+          if (r < 0) throw new Error('Bad rank in ' + txt);
+          hands[p][s] |= 1 << r;
+        }
+      });
+    });
+    // sanity checks: no card twice, equal hand sizes
+    var seen = [0, 0, 0, 0], size = -1;
+    for (var p = 0; p < 4; p++) {
+      if (!known[p]) continue;
+      var n = 0;
+      for (var s = 0; s < 4; s++) {
+        if (seen[s] & hands[p][s]) throw new Error('Card dealt twice in ' + pbn);
+        seen[s] |= hands[p][s]; n += pc(hands[p][s]);
+      }
+      if (size < 0) size = n; else if (n !== size && !uneven) throw new Error('Hands of unequal size in ' + pbn);
+    }
+    return { hands: hands, known: known };
+  }
+
+  function trickWinner(trick, trump) {
+    var best = trick[0];
+    for (var i = 1; i < trick.length; i++) {
+      var c = trick[i];
+      if (c.s === best.s) { if (c.r > best.r) best = c; }
+      else if (c.s === trump) best = c;
+    }
+    return best.p;
+  }
+
+  /* ---------- game state ---------- */
+
+  function Game(deal, trump, leader) {
+    this.orig = copyHands(deal.hands);
+    this.hands = copyHands(deal.hands);
+    this.known = deal.known.slice();
+    this.trump = trump;
+    this.leader = leader;
+    this.trick = [];      // cards of the trick in progress
+    this.last = null;     // last completed trick {cards, winner}
+    this.tricks = [];     // completed tricks
+    this.ns = 0; this.ew = 0;
+    this.base = 0;        // tricks played before this position (an ending)
+  }
+  Game.prototype.toPlay = function () { return (this.leader + this.trick.length) % 4; };
+  Game.prototype.cardsLeft = function () {
+    var p = this.toPlay(), h = this.hands[p];
+    return pc(h[0]) + pc(h[1]) + pc(h[2]) + pc(h[3]);
+  };
+  Game.prototype.isOver = function () {
+    for (var p = 0; p < 4; p++) for (var s = 0; s < 4; s++) if (this.hands[p][s]) return false;
+    return true;
+  };
+  Game.prototype.isLegal = function (p, s, r) {
+    if (p !== this.toPlay()) return false;
+    if (!(this.hands[p][s] & (1 << r))) return false;
+    if (this.trick.length) {
+      var ls = this.trick[0].s;
+      if (s !== ls && this.hands[p][ls]) return false;
+    }
+    return true;
+  };
+  Game.prototype.play = function (s, r) {
+    var p = this.toPlay();
+    if (!this.isLegal(p, s, r)) throw new Error('Illegal card ' + cardStr(s, r) + ' by ' + SEATS[p]);
+    if (this.trick.length === 0) this.last = null;
+    this.hands[p][s] &= ~(1 << r);
+    this.trick.push({ p: p, s: s, r: r });
+    if (this.trick.length === 4) {
+      var w = trickWinner(this.trick, this.trump);
+      if (w % 2 === 0) this.ns++; else this.ew++;
+      this.last = { cards: this.trick, winner: w };
+      this.tricks.push(this.last);
+      this.trick = [];
+      this.leader = w;
+    }
+  };
+  Game.prototype.playStr = function (c) { var x = parseCard(c); this.play(x.s, x.r); };
+  Game.prototype.shownTrick = function () {
+    if (this.trick.length) return { cards: this.trick, winner: null };
+    return this.last;
+  };
+  Game.prototype.trickNo = function () { return this.tricks.length + (this.trick.length ? 1 : 0); };
+
+  /* ---------- double-dummy search ----------
+     can(need): can North-South take at least `need` of the remaining tricks
+     against best defence? Alpha-beta on a boolean target, transposition
+     table at trick boundaries, and equal cards (no outstanding card between
+     them) searched once. */
+
+  function Solver(trump) { this.trump = trump; this.tt = new Map(); }
+
+  function genMoves(h, p, trick, trump) {
+    var ls = trick.length ? trick[0].s : -1;
+    var suits = (ls >= 0 && h[p * 4 + ls]) ? [ls] : [0, 1, 2, 3];
+    var moves = [];
+    for (var i = 0; i < suits.length; i++) {
+      var s = suits[i], mine = h[p * 4 + s];
+      if (!mine) continue;
+      var all = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
+      for (var t = 0; t < trick.length; t++) if (trick[t].s === s) all |= 1 << trick[t].r;
+      var inSeq = false;
+      for (var r = 12; r >= 0; r--) {
+        var b = 1 << r;
+        if (!(all & b)) continue;
+        if (mine & b) { if (!inSeq) moves.push({ s: s, r: r }); inSeq = true; }
+        else inSeq = false;
+      }
+    }
+    if (trick.length) {
+      var w = trick[0];
+      for (var k = 1; k < trick.length; k++) {
+        var c = trick[k];
+        if ((c.s === w.s && c.r > w.r) || (c.s === trump && w.s !== trump)) w = c;
+      }
+      var partnerWins = (w.p % 2) === (p % 2);
+      moves.forEach(function (m) {
+        var beats = (m.s === w.s && m.r > w.r) || (m.s === trump && w.s !== trump);
+        m.k = partnerWins ? -m.r : (beats ? 100 - m.r : -m.r - 20);
+      });
+    } else {
+      moves.forEach(function (m) { m.k = m.r; });
+    }
+    moves.sort(function (a, b) { return b.k - a.k; });
+    return moves;
+  }
+
+  Solver.prototype.search = function (h, leader, trick, need, left) {
+    if (need <= 0) return true;
+    if (need > left) return false;
+    var key = null, e = null;
+    if (trick.length === 0) {
+      key = leader + '|' + h.join(',');
+      e = this.tt.get(key);
+      if (e) { if (e[0] >= need) return true; if (e[1] < need) return false; }
+    }
+    var p = (leader + trick.length) % 4, nsMove = (p % 2 === 0);
+    var moves = genMoves(h, p, trick, this.trump);
+    var result = !nsMove;
+    for (var i = 0; i < moves.length; i++) {
+      var m = moves[i], idx = p * 4 + m.s, b = 1 << m.r, r;
+      h[idx] &= ~b;
+      trick.push({ p: p, s: m.s, r: m.r });
+      if (trick.length === 4) {
+        var w = trickWinner(trick, this.trump);
+        var saved = trick.splice(0, 4);
+        r = this.search(h, w, trick, need - (w % 2 === 0 ? 1 : 0), left - 1);
+        Array.prototype.push.apply(trick, saved);
+      } else {
+        r = this.search(h, leader, trick, need, left);
+      }
+      trick.pop();
+      h[idx] |= b;
+      if (nsMove && r) { result = true; break; }
+      if (!nsMove && !r) { result = false; break; }
+    }
+    if (key !== null) {
+      if (!e) { e = [0, left]; this.tt.set(key, e); }
+      if (result) { if (need > e[0]) e[0] = need; }
+      else if (need - 1 < e[1]) e[1] = need - 1;
+    }
+    return result;
+  };
+
+  function flat(hands) { var a = []; for (var p = 0; p < 4; p++) for (var s = 0; s < 4; s++) a.push(hands[p][s]); return a; }
+  function trickCopy(t) { return t.map(function (c) { return { p: c.p, s: c.s, r: c.r }; }); }
+
+  // can NS still take `need` more tricks from the game's current position?
+  Solver.prototype.canMake = function (game, need) {
+    return this.search(flat(game.hands), game.leader, trickCopy(game.trick), need, game.cardsLeft());
+  };
+
+  /* The cards the player to move can play that keep a given outcome.
+     makes = true: North-South can still take `need` more tricks after the card;
+     makes = false: they cannot. Equal cards (touching, counting only cards still out)
+     are searched once and then all returned. If no card keeps the outcome, all legal cards. */
+  Solver.prototype.keeping = function (game, need, makes) {
+    var p = game.toPlay(), h = flat(game.hands), trick = trickCopy(game.trick);
+    var left = game.cardsLeft();
+    var reps = genMoves(h, p, trick, this.trump);
+    var self = this, good = [], all = [];
+    reps.forEach(function (m) {
+      var low = lowestEquivalent(h, p, m.s, m.r, trick);
+      h[p * 4 + m.s] &= ~(1 << m.r);
+      trick.push({ p: p, s: m.s, r: m.r });
+      var ok;
+      if (trick.length === 4) {
+        var w = trickWinner(trick, self.trump);
+        ok = self.search(h, w, [], need - (w % 2 === 0 ? 1 : 0), left - 1);
+      } else ok = self.search(h, game.leader, trick, need, left);
+      trick.pop();
+      h[p * 4 + m.s] |= 1 << m.r;
+      for (var r = low; r <= m.r; r++) {
+        if (!(game.hands[p][m.s] & (1 << r))) continue;
+        var c = { s: m.s, r: r };
+        all.push(c);
+        if (ok === makes) good.push(c);
+      }
+    });
+    return good.length ? good : all;
+  };
+  // the defender's card: one that beats the contract if there is one
+  Solver.prototype.defenderCard = function (game, need) {
+    return naturalCard(game, this.keeping(game, need, false), this.trump);
+  };
+  // declarer's card (North or South to play): one that still makes the contract if there is one
+  Solver.prototype.declarerCard = function (game, need) {
+    return naturalCard(game, this.keeping(game, need, true), this.trump);
+  };
+
+  /* Among cards that are equally good double dummy, the one a player would choose.
+     Leading: cash your own top tricks; else lead low toward partner's top card; else your lowest card.
+     Following: partner winning, play low; second hand low, but cover an honour; third and fourth hand
+     win as cheaply as possible. Unable to follow: ruff low if that wins, else discard the lowest card
+     of a suit in which you have no winner. */
+  function naturalCard(game, cards, trump) {
+    var hands = game.hands, p = game.toPlay(), partner = (p + 2) % 4, trick = game.trick;
+    function out(s) { return hands[0][s] | hands[1][s] | hands[2][s] | hands[3][s]; }
+    function isTop(s, r) { return (out(s) >> (r + 1)) === 0; }
+    function topCount(q, s) { var n = 0; for (var r = 12; r >= 0; r--) { if (!(out(s) & (1 << r))) continue; if (hands[q][s] & (1 << r)) n++; else break; } return n; }
+    function lowest(list) { return list.reduce(function (a, b) { return b.r < a.r ? b : a; }); }
+    function highest(list) { return list.reduce(function (a, b) { return b.r > a.r ? b : a; }); }
+    if (!trick.length) {
+      var tops = cards.filter(function (c) { return isTop(c.s, c.r); });
+      if (tops.length) {
+        var bestSuit = tops.reduce(function (a, b) { return topCount(p, b.s) > topCount(p, a.s) ? b : a; }).s;
+        return highest(tops.filter(function (c) { return c.s === bestSuit; }));
+      }
+      var toPartner = cards.filter(function (c) { return topCount(partner, c.s) > 0; });
+      if (toPartner.length) return lowest(toPartner);
+      return lowest(cards);
+    }
+    var led = trick[0].s, w = trick[0];
+    function beats(a, b) { return a.s === b.s ? a.r > b.r : (trump >= 0 && a.s === trump); }
+    for (var i = 1; i < trick.length; i++) if (beats(trick[i], w)) w = trick[i];
+    var partnerWins = (w.p % 2) === (p % 2);
+    var follow = cards.filter(function (c) { return c.s === led; });
+    if (follow.length) {
+      if (partnerWins) return lowest(follow);
+      var win = follow.filter(function (c) { return beats(c, w); });
+      if (trick.length === 1) return (trick[0].r >= 9 && win.length) ? lowest(win) : lowest(follow);
+      if (trick.length === 2 && win.length) {
+        // third hand: win the trick if you can, high enough that fourth hand cannot beat it
+        var theirs = hands[(p + 1) % 4][led];
+        var safe = win.filter(function (c) { return (theirs >> (c.r + 1)) === 0; });
+        if (safe.length) return lowest(safe);
+      }
+      return win.length ? lowest(win) : lowest(follow);
+    }
+    if (!partnerWins && trump >= 0) {
+      var ruffs = cards.filter(function (c) { return c.s === trump && beats(c, w); });
+      if (ruffs.length) return lowest(ruffs);
+    }
+    var plain = cards.filter(function (c) { return topCount(p, c.s) === 0 && c.s !== trump; });
+    return lowest(plain.length ? plain : cards);
+  }
+
+  function lowestEquivalent(h, p, s, r, trick) {
+    var mine = h[p * 4 + s], all = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
+    for (var t = 0; t < trick.length; t++) if (trick[t].s === s) all |= 1 << trick[t].r;
+    var low = r;
+    for (var q = r - 1; q >= 0; q--) {
+      var b = 1 << q;
+      if (!(all & b)) continue;
+      if (mine & b) low = q; else break;
+    }
+    return low;
+  }
+
+  /* ---------- DOM helpers ---------- */
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  // inline markup in notes: !S !H !D !C become suit symbols; **x** bold
+  function rich(text) {
+    var span = el('span');
+    var html = String(text)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/!([SHDC])/g, function (_, x) { return symHtml(SUITS.indexOf(x)); })
+      .replace(/[\u2660\u2665\u2666\u2663]\uFE0E?/g, function (x) { return symHtml(SYM_CHARS.indexOf(x.charAt(0))); });
+    span.innerHTML = html;
+    return span;
+  }
+  var SYM_CHARS = '\u2660\u2665\u2666\u2663';
+  function symHtml(s) { return '<span class="bt-sym bt-' + SUITS[s] + '">' + SYM[s] + '</span>'; }
+
+  // colour suit symbols in ordinary page text (outside the widgets)
+  function colorizeText(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!/[\u2660\u2665\u2666\u2663]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
+          if (p.nodeType === 1 && (p.classList.contains('bt') || p.classList.contains('bt-sym') || /^(SCRIPT|STYLE|TITLE)$/.test(p.tagName))) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var frag = document.createDocumentFragment(), txt = n.nodeValue, last = 0;
+      txt.replace(/[\u2660\u2665\u2666\u2663]\uFE0E?/g, function (m, i) {
+        if (i > last) frag.appendChild(document.createTextNode(txt.slice(last, i)));
+        var k = SYM_CHARS.indexOf(m.charAt(0));
+        frag.appendChild(el('span', 'bt-sym bt-' + SUITS[k], SYM[k]));
+        last = i + m.length;
+      });
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  function suitSym(s) { var e = el('span', 'bt-sym bt-' + SUITS[s], SYM[s]); e.setAttribute('aria-hidden', 'true'); return e; }
+  function contractText(c) {
+    // "6S" -> 6♠, "3NT"
+    var m = /^(\d)(NT|[SHDC])/i.exec(c.contract);
+    var frag = document.createDocumentFragment();
+    frag.appendChild(document.createTextNode(m[1]));
+    if (m[2].toUpperCase() === 'NT') frag.appendChild(document.createTextNode('NT'));
+    else frag.appendChild(suitSym(SUITS.indexOf(m[2].toUpperCase())));
+    return frag;
+  }
+  function trumpOf(c) {
+    var m = /^(\d)(NT|[SHDC])/i.exec(c.contract);
+    return m[2].toUpperCase() === 'NT' ? -1 : SUITS.indexOf(m[2].toUpperCase());
+  }
+  function levelOf(c) { return parseInt(c.contract, 10); }
+
+  /* ---------- the table ---------- */
+  // opts: game, visible[4], names[4], badge (data), clickable {p, onPick}, mark (card key -> class)
+  function renderTable(opts) {
+    var g = opts.game;
+    var table = el('div', 'bt-table' + (opts.interactive ? ' bt-interactive' : ''));
+    if (opts.badge) {
+      var b = el('div', 'bt-badge');
+      var c = el('span', 'bt-badge-c'); c.appendChild(contractText(opts.badge));
+      b.appendChild(c);
+      b.appendChild(el('span', 'bt-badge-d', SEAT_NAME[seatIndex(opts.badge.declarer)]));
+      table.appendChild(b);
+    }
+    var toPlay = g.isOver() ? -1 : g.toPlay();
+    for (var p = 0; p < 4; p++) {
+      var seat = el('div', 'bt-seat bt-at-' + SEATS[p].toLowerCase());
+      var label = el('div', 'bt-label', (opts.names && opts.names[p]) || SEAT_NAME[p]);
+      if (p === toPlay && opts.showTurn) seat.classList.add('bt-turn');
+      seat.appendChild(label);
+      if (opts.visible[p] && g.known[p]) seat.appendChild(renderHand(g, p, opts));
+      else if (!opts.visible[p]) seat.classList.add('bt-hidden');
+      table.appendChild(seat);
+    }
+    var center = el('div', 'bt-center');
+    var shown = opts.hideTrick ? null : g.shownTrick();
+    if (shown) {
+      var n = shown.cards.length;
+      shown.cards.forEach(function (c, i) {
+        var t = el('div', 'bt-tile bt-pos-' + SEATS[c.p].toLowerCase() + ' bt-suit-' + SUITS[c.s]);
+        if (shown.winner === c.p && !opts.noWinner) t.classList.add('bt-won');
+        if (opts.enter && i >= n - opts.enter) t.classList.add('bt-enter');
+        if (opts.sweep && shown.winner != null) {
+          // slide every card of the finished trick toward the winner's side
+          var a = ANCHOR[c.p], w = ANCHOR[shown.winner];
+          t.style.setProperty('--bt-dx', (w[0] * 1.4 - a[0]).toFixed(2) + 'rem');
+          t.style.setProperty('--bt-dy', (w[1] * 1.4 - a[1]).toFixed(2) + 'rem');
+          t.classList.add('bt-sweep');
+        }
+        var ix = el('span', 'bt-ix');
+        ix.appendChild(el('span', 'bt-tile-r', rankLabel(c.r)));
+        ix.appendChild(suitSym(c.s));
+        t.appendChild(ix);
+        var pip = suitSym(c.s); pip.classList.add('bt-pip');
+        t.appendChild(pip);
+        t.setAttribute('role', 'img');
+        t.setAttribute('aria-label', SEAT_NAME[c.p] + ': ' + SUIT_WORD[c.s] + ' ' + RANK_WORD[c.r]);
+        center.appendChild(t);
+      });
+    }
+    table.appendChild(center);
+    if (opts.footer) { table.classList.add('bt-has-foot'); table.appendChild(scoreboard(g, opts.upcoming)); }
+    return table;
+  }
+
+  // footer of the table: which trick, one pip per trick (filled by the side that won it), and the score
+  function scoreboard(g, upcoming) {
+    var foot = el('div', 'bt-foot');
+    var n = g.trickNo();
+    // between tricks, name the next trick when asked to (or at the start of an ending)
+    var between = !g.trick.length && !g.isOver();
+    if (between && (upcoming || (g.base && !g.tricks.length))) n = g.tricks.length + 1;
+    n += g.base;
+    var label = g.isOver() ? 'Hand over'
+      : (!g.base && g.tricks.length === 0 && g.trick.length <= 1 && !upcoming) ? 'Opening lead'
+      : 'Trick ' + n + ' of 13';
+    foot.appendChild(el('span', 'bt-foot-t', label));
+    var sc = el('span', 'bt-foot-s');
+    [['N-S', g.ns, 'bt-chip-ns'], ['E-W', g.ew, 'bt-chip-ew']].forEach(function (x) {
+      var chip = el('span', 'bt-chip ' + x[2]);
+      chip.appendChild(el('small', null, x[0]));
+      chip.appendChild(el('b', null, String(x[1])));
+      chip.setAttribute('aria-label', x[0] + ' ' + x[1] + (x[1] === 1 ? ' trick' : ' tricks'));
+      sc.appendChild(chip);
+    });
+    foot.appendChild(sc);
+    return foot;
+  }
+
+  // approximate card positions in the middle (rem, from the centre): N E S W
+  var ANCHOR = [[0, -2.35], [3.1, 0], [0, 2.35], [-3.1, 0]];
+
+  // animation timings (ms); much shorter if the reader prefers reduced motion
+  var REDUCED = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = REDUCED ? { card: 60, hold: 350, sweep: 0, think: 120 } : { card: 360, hold: 750, sweep: 400, think: 260 };
+
+  function renderHand(g, p, opts) {
+    var hand = el('div', 'bt-hand' + (opts.clickSeats && opts.clickSeats.indexOf(p) >= 0 ? ' bt-hand-click' : ''));
+    var click = opts.clickable && opts.clickable.p === p && g.toPlay() === p ? opts.clickable : null;
+    for (var s = 0; s < 4; s++) {
+      var row = el('div', 'bt-row');
+      row.appendChild(suitSym(s));
+      var orig = g.orig[p][s], cur = g.hands[p][s];
+      if (!orig && opts.hideVoids) continue;
+      if (!orig && !opts.emptyVoids) row.appendChild(el('span', 'bt-void', '—'));
+      for (var r = 12; r >= 0; r--) {
+        if (!(orig & (1 << r))) continue;
+        var played = !(cur & (1 << r));
+        if (played && opts.hidePlayed) continue;
+        var key = cardStr(s, r), node;
+        var label = SUIT_WORD[s] + ' ' + RANK_WORD[r];
+        if (!played && click) {
+          node = el('button', 'bt-card bt-' + SUITS[s], rankLabel(r));
+          node.type = 'button';
+          node.setAttribute('aria-label', label);
+          node.setAttribute('data-card', key);
+          if (g.isLegal(p, s, r)) {
+            node.classList.add('bt-legal');
+            (function (s, r) { node.addEventListener('click', function () { click.onPick(s, r); }); })(s, r);
+          } else node.disabled = true;
+        } else {
+          node = el('span', 'bt-card', rankLabel(r));
+          node.setAttribute('aria-label', label + (played ? ' (played)' : ''));
+          if (played) node.classList.add('bt-played');
+        }
+        if (opts.unlift && opts.unlift.indexOf(key) >= 0 && !node.classList.contains('bt-legal')) node.classList.add('bt-unlift');
+        if (opts.mark && opts.mark[key]) node.classList.add(opts.mark[key]);
+        row.appendChild(node);
+      }
+      hand.appendChild(row);
+    }
+    return hand;
+  }
+
+  function legalKeys(g, p) {
+    var out = [];
+    if (g.isOver() || g.toPlay() !== p) return out;
+    for (var s = 0; s < 4; s++) for (var r = 0; r < 13; r++) if (g.isLegal(p, s, r)) out.push(cardStr(s, r));
+    return out;
+  }
+
+  // record of the play: one row per trick, cards in the order played
+  var RECORD_KEY = 'bt-show-record';
+  function recordShown() {
+    try { return localStorage.getItem(RECORD_KEY) !== 'off'; } catch (e) { return true; }
+  }
+  // a "Play so far" block: header with a switch; the table only when switched on
+  function recordBlock(g) {
+    var box = el('div', 'bt-record');
+    var head = el('div', 'bt-record-top');
+    head.appendChild(el('span', 'bt-record-h', 'Play so far'));
+    var lab = el('label', 'bt-switch');
+    var cb = el('input'); cb.type = 'checkbox'; cb.checked = recordShown();
+    lab.appendChild(cb);
+    lab.appendChild(el('span', 'bt-switch-ui'));
+    lab.appendChild(el('span', 'bt-switch-t', 'Show'));
+    head.appendChild(lab);
+    box.appendChild(head);
+    if (cb.checked) box.appendChild(playRecord(g));
+    else box.appendChild(el('p', 'bt-record-off', 'Hidden. Keep track of the play yourself.'));
+    cb.addEventListener('change', function () {
+      try { localStorage.setItem(RECORD_KEY, cb.checked ? 'on' : 'off'); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('bt-record-pref'));
+    });
+    return box;
+  }
+
+  function playRecord(g, firstTrick) {
+    var wrap = el('div', 'bt-record-body');
+    if (g.base) wrap.appendChild(el('p', 'bt-record-off', 'Tricks 1\u2013' + g.base + ' are not shown. North-South have won ' +
+      g.baseNS + ' of them, East-West ' + (g.base - g.baseNS) + '.'));
+    var tbl = el('table');
+    var head = el('tr');
+    ['', 'Lead', 'Cards in order', 'Won'].forEach(function (h) { head.appendChild(el('th', null, h)); });
+    var thead = el('thead'); thead.appendChild(head); tbl.appendChild(thead);
+    var body = el('tbody');
+    var rows = g.tricks.map(function (t) { return { cards: t.cards, winner: t.winner }; });
+    if (g.trick.length) rows.push({ cards: g.trick, winner: null, current: true });
+    if (!rows.length) return wrap;
+    rows.forEach(function (t, k) {
+      if (k < (firstTrick || 0)) return;
+      var tr = el('tr', t.current ? 'bt-rec-now' : (k === rows.length - 1 ? 'bt-rec-last' : null));
+      tr.appendChild(el('td', 'bt-rec-n', String(g.base + k + 1)));
+      tr.appendChild(el('td', 'bt-rec-seat', SEATS[t.cards[0].p]));
+      var cells = el('td', 'bt-rec-cards');
+      t.cards.forEach(function (c) {
+        var span = el('span', 'bt-rec-card' + (t.winner === c.p ? ' bt-rec-win' : ''));
+        span.appendChild(suitSym(c.s));
+        span.appendChild(document.createTextNode(rankLabel(c.r)));
+        span.setAttribute('aria-label', SEAT_NAME[c.p] + ' ' + SUIT_WORD[c.s] + ' ' + RANK_WORD[c.r]);
+        cells.appendChild(span);
+      });
+      tr.appendChild(cells);
+      tr.appendChild(el('td', 'bt-rec-seat', t.winner == null ? '' : SEATS[t.winner]));
+      body.appendChild(tr);
+    });
+    tbl.appendChild(body);
+    wrap.appendChild(tbl);
+    return wrap;
+  }
+
+  function gameFrom(data, upto) {
+    var deal = parseDeal(data.deal, data.uneven);
+    var leader = data.leader ? seatIndex(data.leader) : (seatIndex(data.declarer) + 1) % 4;
+    var g = new Game(deal, trumpOf(data), leader);
+    if (data.offset) {
+      g.base = data.offset.tricks || 0;
+      g.ns = g.baseNS = data.offset.ns || 0;
+      g.ew = data.offset.ew || 0;
+    }
+    var cards = playList(data);
+    var n = upto == null ? cards.length : upto;
+    for (var i = 0; i < n; i++) g.playStr(cards[i]);
+    return g;
+  }
+  function playList(data) {
+    return (data.play || []).join(' ').split(/\s+/).filter(Boolean);
+  }
+  function visibleSeats(list) {
+    var v = [false, false, false, false];
+    (list || SEATS).forEach(function (x) { v[seatIndex(x)] = true; });
+    return v;
+  }
+
+  /* ---------- widget: static diagram ---------- */
+  function Diagram(root, data) {
+    var g = gameFrom(data);
+    var t = renderTable({ game: g, visible: visibleSeats(data.show), badge: data.badge === false ? null : data, showTurn: !!data.showTurn, hideVoids: !!data.hideVoids, emptyVoids: !!data.emptyVoids });
+    if (data.portrait) t.classList.add('bt-portrait');
+    root.appendChild(t);
+    if (data.caption) { var cap = el('p', 'bt-caption'); cap.appendChild(rich(data.caption)); root.appendChild(cap); }
+  }
+
+  /* ---------- widget: step-through replay ----------
+     data.steps (optional): number of cards played at each step, with data.notes one per
+     step; otherwise the first lead of trick startTrick + 1 and then the end of every trick.
+     data.branch (optional): {prompt, options: [{label, play, steps?, notes, branch?}]}. At the
+     last step of the main line the reader chooses how the play goes on; an option may end
+     in a further choice. An option's steps count the cards from the start of that option;
+     by default an option that ends in a choice is one step, otherwise one step per trick. */
+  function Replay(root, data) {
+    var start = data.startTrick || 0;
+    var explicit = !!data.steps;
+    var path = [];                 // option chosen at each choice point so far
+    var steps = [], notes = [], choices = [], allCards = [], terminal = true;
+    var i = 0;
+    var useRecord = data.record !== false;
+    var wrap = el('div', 'bt-replay bt-3col' + (useRecord ? '' : ' bt-norec'));
+    var main = el('div', 'bt-main');
+    var side = el('div', 'bt-side');
+    var recCol = el('div', 'bt-rec-col');
+    var stepper = el('div', 'bt-stepper');
+    var prev = el('button', 'bt-btn bt-prev', '‹ Prev'); prev.type = 'button';
+    var next = el('button', 'bt-btn bt-next', 'Next ›'); next.type = 'button';
+    var info = el('div', 'bt-step-info');
+    var holder = el('div', 'bt-holder');
+    var noteBox = el('div', 'bt-note');
+    var counter = el('div', 'bt-step-k');
+    info.appendChild(counter);
+    stepper.appendChild(prev); stepper.appendChild(info); stepper.appendChild(next);
+    main.appendChild(holder); main.appendChild(stepper);
+    side.appendChild(noteBox);
+    if (useRecord) wrap.appendChild(recCol);
+    wrap.appendChild(main); wrap.appendChild(side);
+    root.appendChild(wrap);
+
+    function trickEnds(from, total) {
+      var out = [];
+      for (var t = Math.floor(from / 4) + 1; t * 4 <= total; t++) out.push(t * 4);
+      return out;
+    }
+    // walk the chosen path: cards, steps, notes, and where the choices are
+    function build() {
+      var node = data;
+      allCards = []; steps = []; notes = []; choices = [];
+      for (var d = 0; ; d++) {
+        var base = allCards.length, own = playList(node), st;
+        if (d === 0) st = explicit ? data.steps.slice() : [Math.min(start * 4 + 1, own.length)].concat(trickEnds(start * 4, own.length));
+        else if (node.steps) st = node.steps.map(function (x) { return x + base; });
+        else if (node.branch) st = [base + own.length];
+        else st = trickEnds(base, base + own.length);
+        allCards = allCards.concat(own);
+        st.forEach(function (x, k) {
+          steps.push(x);
+          notes.push((node.notes || [])[k + (d === 0 && !explicit ? start : 0)] || '');
+        });
+        if (!node.branch) { terminal = true; break; }
+        choices.push({ step: steps.length - 1, branch: node.branch, depth: d });
+        if (d >= path.length) { terminal = false; break; }
+        node = node.branch.options[path[d]];
+      }
+    }
+    function cur() {
+      var d = {};
+      for (var k in data) d[k] = data[k];
+      d.play = allCards;
+      return d;
+    }
+    function choiceAt(k) {
+      for (var j = 0; j < choices.length; j++) if (choices[j].step === k) return choices[j];
+      return null;
+    }
+
+    var gen = 0;   // bumping this cancels a running animation
+
+    function render(n, extra) {
+      var o = { game: gameFrom(cur(), n), visible: visibleSeats(data.show), badge: data, footer: true };
+      for (var k in extra) o[k] = extra[k];
+      holder.innerHTML = '';
+      holder.appendChild(renderTable(o));
+    }
+    function choiceBox(c) {
+      var box = el('div', 'bt-choice');
+      var q = el('p', 'bt-choice-q'); q.appendChild(rich(c.branch.prompt)); box.appendChild(q);
+      var opts = el('div', 'bt-options');
+      c.branch.options.forEach(function (o, j) {
+        var picked = path[c.depth] === j;
+        var b = el('button', 'bt-opt' + (picked ? ' bt-chosen' : '')); b.type = 'button';
+        b.appendChild(rich(o.label));
+        b.setAttribute('aria-pressed', picked ? 'true' : 'false');
+        b.addEventListener('click', function () { choose(c, j); });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      return box;
+    }
+    // at the end of a line: what East chose, and a way back to the first choice
+    function endBox() {
+      var box = el('div', 'bt-lines');
+      var t = el('p');
+      t.appendChild(el('span', 'bt-note-k', 'This line'));
+      t.appendChild(document.createTextNode(' '));
+      var node = data, parts = [];
+      path.forEach(function (j) { node = node.branch.options[j]; parts.push(node.summary || node.label); });
+      // "He discards (…)", "He ruffs (…)" read as "East discards (…), then ruffs (…)."
+      if (parts.every(function (x) { return /^He /.test(x); }))
+        parts = parts.map(function (x, k) { return (k ? '' : 'East ') + x.slice(3); });
+      t.appendChild(rich(parts.join(', then ') + '.'));
+      box.appendChild(t);
+      var b = el('button', 'bt-linkbtn'); b.type = 'button';
+      b.textContent = choices.length > 1 ? 'Go back to the first choice' : 'Go back to the choice';
+      b.addEventListener('click', function () { i = choices[0].step; draw(); });
+      box.appendChild(b);
+      return box;
+    }
+    function drawText() {
+      var g = gameFrom(cur(), steps[i]);
+      prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+      counter.textContent = 'Step ' + (i + 1) + (terminal ? ' of ' + steps.length : '');
+      noteBox.innerHTML = '';
+      notes[i].split(/\n\n/).forEach(function (para) {
+        if (!para) return;
+        var pEl = el('p'); pEl.appendChild(rich(para)); noteBox.appendChild(pEl);
+      });
+      var c = choiceAt(i);
+      if (c) noteBox.appendChild(choiceBox(c));
+      else if (terminal && choices.length && i === steps.length - 1) noteBox.appendChild(endBox());
+      recCol.innerHTML = '';
+      if (useRecord) recCol.appendChild(recordBlock(g));
+    }
+    document.addEventListener('bt-record-pref', function () { drawText(); });
+    function draw() { gen++; render(steps[i], {}); drawText(); }
+
+    // step forward: sweep the finished trick away, then play the next cards one at a time
+    function forward() {
+      var from = steps[i], to = steps[i + 1];
+      i++;
+      var my = ++gen, seq = [];
+      // a step that covers several tricks (the rest of the hand, say) is played faster
+      var f = to - from > 8 ? 0.35 : 1;
+      if (from > 0 && from % 4 === 0) seq.push({ n: from, o: { sweep: true }, d: T.sweep * f });
+      for (var k = from + 1; k <= to; k++) {
+        seq.push({ n: k, o: { enter: 1, noWinner: true }, d: T.card * f });
+        if (k % 4 === 0 && k < to) {      // a trick finishes inside this step
+          seq.push({ n: k, o: {}, d: T.hold * f });
+          seq.push({ n: k, o: { sweep: true }, d: T.sweep * f });
+        }
+      }
+      seq.push({ n: to, o: {}, d: 0 });
+      drawText();
+      (function run(j) {
+        if (my !== gen) return;
+        render(seq[j].n, seq[j].o);
+        if (j + 1 < seq.length) setTimeout(function () { run(j + 1); }, seq[j].d);
+      })(0);
+    }
+    // choose (or change) the option at a choice point, then play it
+    function choose(c, j) {
+      path = path.slice(0, c.depth).concat([j]);
+      build();
+      i = c.step;
+      gen++; render(steps[i], {});
+      forward();
+    }
+    prev.addEventListener('click', function () { if (i > 0) { i--; draw(); } });
+    next.addEventListener('click', function () { if (i < steps.length - 1) forward(); });
+    wrap.tabIndex = 0;
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { next.click(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { prev.click(); e.preventDefault(); }
+    });
+    build();
+    draw();
+  }
+
+  /* ---------- widget: questions ---------- */
+  function Quiz(root, data) {
+    var qs = data.questions || [], i = 0, n = 0;
+    if (data.table != null) {
+      var row = el('div', 'bt-split'), left = el('div', 'bt-main'), right = el('div', 'bt-side');
+      var g0 = gameFrom(data, data.table * 4);
+      left.appendChild(renderTable({ game: g0, visible: visibleSeats(data.show), badge: data, footer: true }));
+      row.appendChild(left); row.appendChild(right); root.appendChild(row);
+      while (i < qs.length && qs[i].type !== 'card') { right.appendChild(question(qs[i], ++n)); i++; }
+    }
+    for (; i < qs.length; i++) root.appendChild(question(qs[i], ++n));
+
+    function question(q, num) {
+      var box = el('div', 'bt-q');
+      var text = el('div');
+      var head = el('div', 'bt-q-head');
+      head.appendChild(el('span', 'bt-q-n', 'Question ' + num));
+      text.appendChild(head);
+      if (q.intro) q.intro.split(/\n\n/).forEach(function (para) { var pEl = el('p', 'bt-q-intro'); pEl.appendChild(rich(para)); text.appendChild(pEl); });
+      var prompt = el('p', 'bt-q-text'); prompt.appendChild(rich(q.text)); text.appendChild(prompt);
+      var fb = makeFeedback();
+      if (q.type === 'card') {
+        var row = el('div', 'bt-split'), left = el('div', 'bt-main'), right = el('div', 'bt-side');
+        right.appendChild(text); right.appendChild(fb.wrapEl);
+        row.appendChild(left); row.appendChild(right); box.appendChild(row);
+        cardQuestion(left, q, data, fb);
+      } else {
+        box.appendChild(text);
+        choiceQuestion(box, q, fb);
+        box.appendChild(fb.wrapEl);
+      }
+      return box;
+    }
+
+    if (data.reveal) {
+      var btn = el('button', 'bt-btn', data.reveal.label || 'Show the whole hand'); btn.type = 'button';
+      var holder = el('div', 'bt-solution');
+      btn.addEventListener('click', function () {
+        btn.remove();
+        var d = {};
+        for (var k in data.reveal) d[k] = data.reveal[k];
+        d.deal = data.deal; d.contract = data.contract; d.declarer = data.declarer; d.play = data.reveal.play || data.play;
+        var box = el('div', 'bt'); holder.appendChild(box);
+        Replay(box, d);
+      });
+      root.appendChild(btn); root.appendChild(holder);
+    }
+  }
+
+  // feedback box that slides open instead of appearing at full height at once
+  function makeFeedback() {
+    var wrap = el('div', 'bt-fb'), clip = el('div', 'bt-fb-clip'), box = el('div', 'bt-feedback');
+    clip.appendChild(box); wrap.appendChild(clip);
+    box.wrapEl = wrap;
+    return box;
+  }
+  function showFeedback(fb, ok, text) {
+    fb.innerHTML = '';
+    fb.className = 'bt-feedback ' + (ok ? 'bt-ok' : 'bt-no');
+    var lead = el('strong', null, ok ? 'Right. ' : 'Not quite. ');
+    var pEl = el('p'); pEl.appendChild(lead); pEl.appendChild(rich(text || ''));
+    fb.appendChild(pEl);
+    if (fb.wrapEl) fb.wrapEl.classList.add('bt-open');
+  }
+
+  function choiceQuestion(box, q, fb) {
+    var opts = el('div', 'bt-options');
+    q.options.forEach(function (o, k) {
+      var b = el('button', 'bt-opt'); b.type = 'button'; b.appendChild(rich(o));
+      b.addEventListener('click', function () {
+        var ok = k === q.answer;
+        Array.prototype.forEach.call(opts.children, function (x) { x.classList.remove('bt-picked-no'); });
+        b.classList.add(ok ? 'bt-picked-ok' : 'bt-picked-no');
+        if (ok) Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+        showFeedback(fb, ok, ok ? q.explain : (q.wrong && q.wrong[k]) || 'Try again.');
+      });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+  }
+
+  function cardQuestion(box, q, data, fb) {
+    var g = gameFrom(data, q.after * 4);
+    var holder = el('div', 'bt-holder');
+    var solved = false, mark = {}, lastLegal = [];
+    function draw() {
+      var legal = solved ? [] : legalKeys(g, g.toPlay());
+      holder.innerHTML = '';
+      holder.appendChild(renderTable({
+        game: g, visible: visibleSeats(q.show || data.show), badge: data, showTurn: true, mark: mark,
+        clickSeats: [g.toPlay()], unlift: lastLegal.filter(function (k) { return legal.indexOf(k) < 0; }),
+        footer: true, upcoming: true,
+        clickable: solved ? null : { p: g.toPlay(), onPick: pick }
+      }));
+      lastLegal = legal;
+    }
+    function pick(s, r) {
+      var key = cardStr(s, r);
+      var ok = q.correct.indexOf(key) >= 0;
+      mark = {}; mark[key] = ok ? 'bt-mark-ok' : 'bt-mark-no';
+      if (ok) solved = true;
+      showFeedback(fb, ok, ok ? q.explain : (q.feedback && q.feedback[key]) || q.otherwise || 'Try again.');
+      draw();
+    }
+    draw();
+    box.appendChild(holder);
+  }
+
+  /* ---------- widget: one board, the hand told in stages ----------
+     stages: [{after, intro, questions, next}, ..., {walk: true, start, show, notes}]
+     The board stays put; the right-hand column changes, and moving on plays
+     the next tricks on the same board, card by card. */
+  function Story(root, data) {
+    var stages = data.stages || [];
+    var cards = playList(data);
+    var wrap = el('div', 'bt-split bt-story');
+    var main = el('div', 'bt-main'), side = el('div', 'bt-side');
+    var holder = el('div', 'bt-holder'), under = el('div', 'bt-under');
+    main.appendChild(holder); main.appendChild(under);
+    wrap.appendChild(main); wrap.appendChild(side);
+    root.appendChild(wrap);
+
+    var si = 0, n = 0, gen = 0, qn = 0, animating = false;
+    var cq = null, lastLegal = [], eng = null;
+    var decl = seatIndex(data.declarer);
+
+    function render(extra) {
+      var st = stages[si] || {};
+      if (eng) {
+        var e = eng.tableOpts();
+        e.visible = visibleSeats(st.show || data.show);
+        e.badge = data; e.footer = true; e.upcoming = true;
+        e.clickSeats = [decl, (decl + 2) % 4];
+        for (var x in extra) e[x] = extra[x];
+        holder.innerHTML = '';
+        holder.appendChild(renderTable(e));
+        return;
+      }
+      var g = gameFrom(data, n);
+      var canClick = !!(cq && !cq.solved && !animating);
+      var legal = canClick ? legalKeys(g, g.toPlay()) : [];
+      var o = {
+        game: g, visible: visibleSeats(st.show || data.show), badge: data,
+        footer: true, upcoming: !!cq, clickSeats: [decl, (decl + 2) % 4],
+        showTurn: canClick, mark: cq ? cq.mark : null,
+        unlift: lastLegal.filter(function (k) { return legal.indexOf(k) < 0; }),
+        clickable: canClick ? { p: g.toPlay(), onPick: pickCard } : null
+      };
+      lastLegal = legal;
+      for (var k in extra) o[k] = extra[k];
+      holder.innerHTML = '';
+      holder.appendChild(renderTable(o));
+    }
+
+    // play cards n+1 .. to on the board, sweeping each finished trick toward its winner
+    function animateTo(to, done) {
+      var my = ++gen, seq = [];
+      for (var k = n + 1; k <= to; k++) {
+        if ((k - 1) % 4 === 0 && k > 1) seq.push({ n: k - 1, o: { sweep: true }, d: T.sweep });
+        seq.push({ n: k, o: { enter: 1, noWinner: true }, d: T.card });
+        if (k % 4 === 0 && k < to) seq.push({ n: k, o: {}, d: Math.round(T.hold * 0.6) });
+      }
+      animating = true;
+      (function run(j) {
+        if (my !== gen) return;
+        if (j >= seq.length) { animating = false; n = to; render({}); if (done) done(); return; }
+        n = seq[j].n; render(seq[j].o);
+        setTimeout(function () { run(j + 1); }, seq[j].d);
+      })(0);
+    }
+
+    function paragraphs(parent, txt, cls) {
+      (txt || '').split(/\n\n/).forEach(function (para) {
+        if (!para) return;
+        var pEl = el('p', cls); pEl.appendChild(rich(para)); parent.appendChild(pEl);
+      });
+    }
+
+    function question(q) {
+      var box = el('div', 'bt-q');
+      var head = el('div', 'bt-q-head'); head.appendChild(el('span', 'bt-q-n', 'Question ' + (++qn)));
+      box.appendChild(head);
+      paragraphs(box, q.intro, 'bt-q-intro');
+      var prompt = el('p', 'bt-q-text'); prompt.appendChild(rich(q.text)); box.appendChild(prompt);
+      var fb = makeFeedback();
+      if (q.type === 'card') cq = { q: q, fb: fb, solved: false, mark: {} };
+      else choiceQuestion(box, q, fb);
+      box.appendChild(fb.wrapEl);
+      return box;
+    }
+    function pickCard(s, r) {
+      var key = cardStr(s, r), q = cq.q, ok = q.correct.indexOf(key) >= 0;
+      cq.mark = {}; cq.mark[key] = ok ? 'bt-mark-ok' : 'bt-mark-no';
+      if (ok) cq.solved = true;
+      showFeedback(cq.fb, ok, ok ? q.explain : (q.feedback && q.feedback[key]) || q.otherwise || 'Try again.');
+      render({});
+    }
+
+    function nextButton(k, st, parent) {
+      if (k + 1 >= stages.length) return;
+      var nb = el('button', 'bt-btn bt-continue', (st.next || 'Continue') + ' ›'); nb.type = 'button';
+      nb.addEventListener('click', function () { nb.disabled = true; enterStage(k + 1, true); });
+      parent.appendChild(nb);
+    }
+
+    function enterStage(k, animate) {
+      if (eng) { eng.stop(); n = eng.g.tricks.length * 4 + eng.g.trick.length; eng = null; }
+      si = k; cq = null;
+      var st = stages[k];
+      side.innerHTML = ''; under.innerHTML = '';
+      var body = el('div', 'bt-stage bt-appear');
+      side.appendChild(body);
+      if (st.walk) { walkStage(st, body); return; }
+      if (st.play) { playStage(k, st, body); return; }
+      paragraphs(body, st.intro, 'bt-q-intro');
+      function showQuestions() {
+        var qbox = el('div', 'bt-appear');
+        (st.questions || []).forEach(function (q) { qbox.appendChild(question(q)); });
+        nextButton(k, st, qbox);
+        body.appendChild(qbox);
+        render({});
+      }
+      var target = (st.after || 0) * 4;
+      if (animate && target > n) { render({}); animateTo(target, showQuestions); }
+      else { gen++; n = target; showQuestions(); }
+    }
+
+    // you finish the hand yourself from the current position; defenders play double-dummy
+    function playStage(k, st, body) {
+      var need = levelOf(data) + 6, startN = n;
+      paragraphs(body, st.intro, 'bt-q-intro');
+      var panel = el('div', 'bt-panel'), status = el('div', 'bt-status'), tally = el('div', 'bt-tally');
+      tally.appendChild(el('p', null, 'You need ' + need + ' tricks in all.'));
+      panel.appendChild(status); panel.appendChild(tally);
+      var result = el('div', 'bt-result');
+      var bar = el('div', 'bt-bar');
+      var again = el('button', 'bt-btn', 'Start again from here'); again.type = 'button';
+      bar.appendChild(again);
+      nextButton(k, st, bar);
+      body.appendChild(panel); body.appendChild(bar); body.appendChild(result);
+      eng = new PlayEngine({
+        trump: trumpOf(data), need: need,
+        makeGame: function () { return gameFrom(data, startN); },
+        render: function (extra) {
+          render(extra);
+          panel.classList.toggle('bt-yours', !eng.finished && !eng.busy);
+          status.textContent = eng.statusText();
+        },
+        end: function (info) {
+          result.className = 'bt-result ' + (info.made ? 'bt-ok' : 'bt-no');
+          result.innerHTML = '';
+          var pEl = el('p');
+          pEl.appendChild(rich(info.made ? (st.success || '**' + contractLabel(data) + ' made.**') : endMessage(info, { contract: data.contract }, need)));
+          result.appendChild(pEl);
+          render({});
+          panel.classList.remove('bt-yours');
+          status.textContent = eng.statusText();
+        }
+      });
+      again.addEventListener('click', function () { result.innerHTML = ''; result.className = 'bt-result'; eng.reset(); });
+      eng.reset();
+    }
+
+    function walkStage(st, body) {
+      var steps = [Math.min(1, cards.length)];
+      for (var t = 1; t * 4 <= cards.length; t++) steps.push(t * 4);
+      var i = Math.max(0, Math.min(st.start || 0, steps.length - 1));
+      var notes = st.notes || [];
+      paragraphs(body, st.intro, 'bt-q-intro');
+      var noteBox = el('div', 'bt-note');
+      body.appendChild(noteBox);
+      var stepper = el('div', 'bt-stepper');
+      var prev = el('button', 'bt-btn bt-prev', '‹ Prev'); prev.type = 'button';
+      var next = el('button', 'bt-btn bt-next', 'Next ›'); next.type = 'button';
+      var info = el('div', 'bt-step-info'), counter = el('div', 'bt-step-k');
+      info.appendChild(counter);
+      stepper.appendChild(prev); stepper.appendChild(info); stepper.appendChild(next);
+      under.appendChild(stepper);
+      function text() {
+        prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+        counter.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+        noteBox.innerHTML = '';
+        paragraphs(noteBox, notes[i] || '');
+      }
+      prev.addEventListener('click', function () { if (i > 0) { i--; gen++; animating = false; n = steps[i]; render({}); text(); } });
+      next.addEventListener('click', function () { if (i < steps.length - 1) { i++; text(); animateTo(steps[i]); } });
+      gen++; n = steps[i]; render({}); text();
+    }
+
+    enterStage(0, false);
+  }
+
+  /* ---------- play engine: you play North-South, the defenders play double-dummy ----------
+     cfg: makeGame(), need (N-S tricks for the contract), trump, render(extra), end(info)
+     Once a card of yours makes the contract impossible against best defence, the
+     current trick is finished and the attempt stops (info.early = true). */
+  function PlayEngine(cfg) {
+    this.cfg = cfg; this.solver = new Solver(cfg.trump); this.gen = 0;
+    this.seats = cfg.seats || [0, 2];          // the seats you play
+    this.defending = this.seats[0] % 2 === 1;  // you play a defender; the computer declares
+  }
+  // your seats; once your target is out of reach the computer plays them too
+  PlayEngine.prototype.mine = function (p) { return !this.doomed && this.seats.indexOf(p) >= 0; };
+  // have the opponents reached their target?
+  PlayEngine.prototype.theyWon = function () {
+    var g = this.g;
+    return this.defending ? g.ns >= this.cfg.need : g.ew >= 14 - this.cfg.need;
+  };
+  // the speed of play: a little faster while the computer shows how the opponents win
+  PlayEngine.prototype.ms = function (t) { return this.doomed ? Math.round(t * 0.7) : t; };
+  // have you reached your target (the contract made, or defeated when you defend)?
+  PlayEngine.prototype.goalReached = function () {
+    var g = this.g;
+    return this.defending ? g.ew >= 14 - this.cfg.need : g.ns >= this.cfg.need;
+  };
+  // after one of your cards: is your goal now out of reach against best play?
+  PlayEngine.prototype.lost = function () {
+    var g = this.g, makes = this.solver.canMake(g, this.cfg.need - g.ns);
+    return this.defending ? makes : !makes;
+  };
+  PlayEngine.prototype.later = function (ms, fn) {
+    var self = this, my = this.gen;
+    setTimeout(function () { if (my === self.gen) fn(); }, ms);
+  };
+  PlayEngine.prototype.reset = function () {
+    this.gen++;
+    this.g = this.cfg.makeGame();
+    this.busy = false; this.finished = false; this.stopped = false;
+    this.cleared = false; this.doomed = false; this.lastLegal = []; this.userCards = [];
+    this.continueTurn();
+  };
+  PlayEngine.prototype.stop = function () { this.gen++; };
+  PlayEngine.prototype.tableOpts = function () {
+    var g = this.g, active = !this.finished && !this.busy;
+    var legal = active ? legalKeys(g, g.toPlay()) : [];
+    var o = {
+      game: g, showTurn: active,
+      hideTrick: this.cleared && g.trick.length === 0,
+      unlift: this.lastLegal.filter(function (k) { return legal.indexOf(k) < 0; }),
+      clickable: active && this.mine(g.toPlay()) ? { p: g.toPlay(), onPick: this.userPick.bind(this) } : null
+    };
+    this.lastLegal = legal;
+    return o;
+  };
+  PlayEngine.prototype.userPick = function (s, r) {
+    if (this.busy || this.finished) return;
+    this.playCard(s, r, true);
+  };
+  PlayEngine.prototype.playCard = function (s, r, byUser) {
+    var self = this, g = this.g;
+    g.play(s, r);
+    this.cleared = false; this.busy = true;
+    if (byUser) {
+      this.userCards.push(cardStr(s, r));
+      if (!this.doomed && !g.isOver() && this.lost()) {
+        this.doomed = true;   // from here the computer plays on until the opponents have their tricks
+        this.doomTrick = g.trick.length ? g.tricks.length : g.tricks.length - 1;
+      }
+    }
+    this.cfg.render({ enter: 1, noWinner: true });
+    if (g.trick.length) { this.later(this.ms(T.card), function () { self.continueTurn(); }); return; }
+    this.later(this.ms(T.card), function () {
+      self.cfg.render({});
+      if (!self.doomed && (g.isOver() || self.goalReached())) { self.end(false); return; }   // stop once you have enough tricks
+      if (self.doomed && (g.isOver() || self.theyWon())) { self.end(true); return; }
+      self.later(self.ms(T.hold), function () {
+        self.cfg.render({ sweep: true });
+        self.later(self.ms(T.sweep), function () { self.cleared = true; self.continueTurn(); });
+      });
+    });
+  };
+  PlayEngine.prototype.continueTurn = function () {
+    var self = this, g = this.g;
+    if (g.isOver()) { this.end(false); return; }
+    if (this.mine(g.toPlay())) { this.busy = false; this.cfg.render({}); return; }
+    this.busy = true; this.cfg.render({});
+    var p = g.toPlay();
+    this.later(this.ms(T.think), function () {
+      if (g.toPlay() !== p) return;
+      var need = self.cfg.need - g.ns, c;
+      if (self.doomed && self.seats.indexOf(p) >= 0) {
+        // your side, played by the computer: keep as many tricks as you still can
+        var best = self.bestTotal() - g.ns;
+        c = naturalCard(g, p % 2 === 0 ? self.solver.keeping(g, best, true) : self.solver.keeping(g, best + 1, false), self.cfg.trump);
+      } else c = p % 2 === 0 ? self.solver.declarerCard(g, need) : self.solver.defenderCard(g, need);
+      self.playCard(c.s, c.r, false);
+    });
+  };
+  // the most tricks North-South can still end up with, against best defence
+  PlayEngine.prototype.bestTotal = function () {
+    var g = this.g, left = g.isOver() ? 0 : g.cardsLeft(), lo = 0, hi = left;
+    while (lo < hi) { var m = (lo + hi + 1) >> 1; if (this.solver.canMake(g, m)) lo = m; else hi = m - 1; }
+    return g.ns + lo;
+  };
+  PlayEngine.prototype.end = function (early) {
+    this.finished = true; this.busy = false; this.stopped = early;
+    // the tricks the opponents won from your mistake on, by their winning cards
+    var won = [], g = this.g, mineSide = this.defending ? 1 : 0;
+    if (early) for (var i = this.doomTrick; i < g.tricks.length; i++) {
+      var t = g.tricks[i];
+      if (t.winner % 2 !== mineSide) t.cards.forEach(function (c) { if (c.p === t.winner) won.push(c); });
+    }
+    this.cfg.end({ early: early, made: g.ns >= this.cfg.need, ns: g.ns, ew: g.ew,
+      defending: this.defending, first: this.userCards[0], won: won });
+  };
+  PlayEngine.prototype.statusText = function () {
+    var g = this.g;
+    if (this.stopped) return this.defending ? 'Declarer has made the contract.' : 'The defence has beaten the contract.';
+    if (this.doomed && !this.finished) return this.defending ? 'The contract can no longer be defeated. Watch how declarer makes it.'
+      : 'The contract can no longer be made. Watch how the defence beats it.';
+    if (this.finished) return g.isOver() ? 'Hand over.' : (this.defending ? 'The contract is defeated.' : 'The contract is made.');
+    if (this.busy) return (!this.mine(g.toPlay()) && g.trick.length) ? SEAT_NAME[g.toPlay()] + ' to play…' : ' ';
+    if (this.defending) return 'Your turn.';
+    return g.toPlay() === 0 ? 'Your turn: play from dummy.' : 'Your turn: play from your hand.';
+  };
+  // message shown when an attempt ends
+  function cardList(cards) {
+    var names = cards.map(function (c) { return SYM_CHARS.charAt(c.s) + rankLabel(c.r); });
+    if (names.length < 2) return names.join('');
+    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+  }
+  function endMessage(info, data, need) {
+    var c = contractLabel(data);
+    var extra = (data.feedback && info.first && data.feedback[info.first]) ? '\n\n' + data.feedback[info.first] : '';
+    var again = ' Start again' + (data.solution ? ', or look at the solution.' : '.');
+    if (info.defending) {
+      if (!info.early && !info.made) return data.success || ('**' + c + ' defeated.**');
+      if (info.early) return '**' + c + ' is made.** From your mistake on, declarer took ' + cardList(info.won) +
+        ', which gave him his ' + need + ' tricks.' + again + extra;
+      return c + ' made: declarer took ' + info.ns + ' tricks. ' + (data.failure || 'Start again.') + extra;
+    }
+    if (info.made) return data.success || ('**' + c + ' made.**');
+    if (info.early) return '**' + c + ' cannot be made.** From your mistake on, the defence took ' + cardList(info.won) +
+      ', which gave it the ' + (14 - need) + ' tricks it needed.' + again + extra;
+    return 'Down ' + (need - info.ns) + ': ' + info.ns + ' tricks. ' + (data.failure || 'Start again.') + extra;
+  }
+  function contractLabel(data) {
+    var m = /^(\d)(NT|[SHDC])/i.exec(data.contract);
+    return m[1] + (m[2].toUpperCase() === 'NT' ? 'NT' : SYM_CHARS.charAt(SUITS.indexOf(m[2].toUpperCase())));
+  }
+
+  function closeButton(label, onClose) {
+    var b = el('button', 'bt-close', '\u00d7'); b.type = 'button';
+    b.setAttribute('aria-label', label); b.title = label;
+    b.addEventListener('click', onClose);
+    return b;
+  }
+
+  /* ---------- widget: play it out ---------- */
+  function Play(root, data) {
+    var need = levelOf(data) + 6;
+    var pre = playList({ play: data.pre });
+    var hints = data.hints || (data.hint ? [data.hint] : []);
+    var attempts = 0, hintsSeen = 0, revealed = false;
+    var wrap = el('div', 'bt-play bt-3col');
+    var main = el('div', 'bt-main');
+    var side = el('div', 'bt-side');
+    var recCol = el('div', 'bt-rec-col');
+    var holder = el('div', 'bt-holder');
+    var status = el('div', 'bt-status');
+    var bar = el('div', 'bt-bar');
+    var restart = el('button', 'bt-btn', 'Start again'); restart.type = 'button';
+    var hintB = el('button', 'bt-btn', 'Hint'); hintB.type = 'button';
+    var solB = el('button', 'bt-btn', 'Show solution'); solB.type = 'button';
+    bar.appendChild(restart); if (hints.length) bar.appendChild(hintB); if (data.solution) bar.appendChild(solB);
+    var hintBox = el('div', 'bt-hint');
+    var tally = el('div', 'bt-tally');
+    var result = el('div', 'bt-result');
+    var record = el('div');
+    var panel = el('div', 'bt-panel');
+    var solHolder = el('div', 'bt-solution');
+    main.appendChild(holder);
+    panel.appendChild(status); panel.appendChild(tally);
+    side.appendChild(panel); side.appendChild(bar); side.appendChild(result); side.appendChild(hintBox);
+    recCol.appendChild(record);
+    wrap.appendChild(recCol); wrap.appendChild(main); wrap.appendChild(side);
+    root.appendChild(wrap);
+    root.appendChild(solHolder);
+
+    function makeGame() {
+      var g = gameFrom({ deal: data.deal, contract: data.contract, declarer: data.declarer, leader: data.leader, offset: data.offset, play: [] });
+      pre.forEach(function (c) { g.playStr(c); });
+      return g;
+    }
+    var g0 = makeGame();
+    var still = need - g0.ns, left = 13 - g0.base - g0.tricks.length;
+    var seats = data.you ? [seatIndex(data.you)] : [0, 2];
+    var defending = seats[0] % 2 === 1;
+    var eng = new PlayEngine({
+      trump: trumpOf(data), need: need, seats: seats,
+      makeGame: makeGame,
+      render: draw,
+      end: function (info) {
+        var good = !info.early && (info.defending ? !info.made : info.made);
+        result.className = 'bt-result ' + (good ? 'bt-ok' : 'bt-no');
+        result.innerHTML = '';
+        endMessage(info, data, need).split(/\n\n/).forEach(function (para) {
+          var pEl = el('p'); pEl.appendChild(rich(para)); result.appendChild(pEl);
+        });
+        {   // the other hands stay hidden until you ask for them
+          var show = el('button', 'bt-btn bt-reveal', 'Show the whole hand'); show.type = 'button';
+          show.addEventListener('click', function () {
+            revealed = !revealed;
+            show.textContent = revealed ? 'Hide the other hands' : 'Show the whole hand';
+            draw({});
+          });
+          result.appendChild(show);
+        }
+        draw({});
+      }
+    });
+
+    function draw(extra) {
+      var reveal = revealed;
+      var o = eng.tableOpts();
+      o.visible = reveal ? [true, true, true, true] : (defending ? visibleSeats(['N', data.you]) : [true, false, true, false]);
+      o.badge = data; o.footer = true; o.upcoming = !eng.finished;
+      o.clickSeats = reveal ? [] : seats;
+      for (var k in extra) o[k] = extra[k];
+      holder.innerHTML = '';
+      holder.appendChild(renderTable(o));
+
+      tally.innerHTML = '';
+      var t1 = el('p');
+      var goal = defending ? 14 - need : need, have = defending ? g0.ew : g0.ns, want = goal - have;
+      t1.appendChild(el('strong', null, defending ? 'To beat ' + contractLabel(data) + ' the defence needs ' + goal + ' tricks.'
+        : 'You need ' + need + ' tricks.'));
+      if (data.offset) {
+        t1.appendChild(document.createTextNode(want === left ? ' That is all ' + left + ' of the tricks still to be played.'
+          : ' That is ' + want + ' of the ' + left + ' tricks still to be played.'));
+      }
+      tally.appendChild(t1);
+      if (attempts > 0) tally.appendChild(el('p', 'bt-muted', 'Attempt ' + (attempts + 1)));
+      panel.classList.toggle('bt-yours', !eng.finished && !eng.busy);
+      status.textContent = eng.statusText();
+      drawRecord();
+    }
+    function drawRecord() { record.innerHTML = ''; record.appendChild(recordBlock(eng.g)); }
+    document.addEventListener('bt-record-pref', function () { if (eng.g) drawRecord(); });
+
+    restart.addEventListener('click', function () {
+      attempts++; revealed = false;
+      result.innerHTML = ''; result.className = 'bt-result';
+      eng.reset();
+    });
+    // hints are revealed one at a time; closing the box keeps the ones already seen
+    function drawHints() {
+      hintBox.innerHTML = '';
+      hintBox.appendChild(closeButton(hints.length > 1 ? 'Close the hints' : 'Close the hint', function () { hintBox.innerHTML = ''; }));
+      for (var k = 0; k < hintsSeen; k++) {
+        var pEl = el('p', k === hintsSeen - 1 && k > 0 ? 'bt-appear' : null);
+        pEl.appendChild(el('strong', null, hints.length > 1 ? 'Hint ' + (k + 1) + ' of ' + hints.length + '. ' : 'Hint. '));
+        pEl.appendChild(rich(hints[k]));
+        hintBox.appendChild(pEl);
+      }
+      if (hintsSeen < hints.length) {
+        var more = el('button', 'bt-btn bt-more', 'Next hint'); more.type = 'button';
+        more.addEventListener('click', function () { hintsSeen++; drawHints(); hintBox.querySelector('.bt-close').focus(); });
+        hintBox.appendChild(more);
+      }
+    }
+    hintB.addEventListener('click', function () { if (!hintsSeen) hintsSeen = 1; drawHints(); });
+    // the solution replaces the board in place; the × brings your attempt back as you left it
+    function keepInView() {
+      var top = root.getBoundingClientRect().top;
+      if (top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    solB.addEventListener('click', function () {
+      var d = {};
+      for (var k in data.solution) d[k] = data.solution[k];
+      d.deal = data.deal; d.contract = data.contract; d.declarer = data.declarer;
+      d.leader = data.leader; d.offset = data.offset;
+      solHolder.innerHTML = '';
+      var head = el('div', 'bt-sol-top');
+      head.appendChild(el('h4', 'bt-sol-h', 'Solution'));
+      var back = closeButton('Close the solution and go back to your attempt', function () {
+        solHolder.innerHTML = ''; wrap.hidden = false;
+        keepInView();
+        solB.focus();
+      });
+      head.appendChild(back);
+      solHolder.appendChild(head);
+      var box = el('div', 'bt'); solHolder.appendChild(box);
+      Replay(box, d);
+      wrap.hidden = true;
+      keepInView();
+      back.focus();
+    });
+    eng.reset();
+  }
+
+  /* ---------- boot ---------- */
+  var KINDS = { diagram: Diagram, replay: Replay, quiz: Quiz, story: Story, play: Play };
+  function boot() {
+    var main = document.querySelector('main');
+    if (main) colorizeText(main);
+    var nodes = document.querySelectorAll('.bt[data-src]');
+    Array.prototype.forEach.call(nodes, function (node) {
+      try {
+        var src = document.getElementById(node.getAttribute('data-src'));
+        var data = JSON.parse(src.textContent);
+        KINDS[node.getAttribute('data-kind')](node, data);
+      } catch (err) {
+        node.appendChild(el('p', 'bt-error', 'This diagram could not be drawn: ' + err.message));
+        if (window.console) console.error(err);
+      }
+    });
+  }
+
+  var api = { parseDeal: parseDeal, Game: Game, Solver: Solver, parseCard: parseCard, cardStr: cardStr };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') {
+    window.BridgeTable = api;
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  }
+})();
+
+</script>
+</body>
+</html>
